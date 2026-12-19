@@ -249,7 +249,7 @@ export default function AdminPackages() {
                       <strong>{money(minimumPrice(draft.packages.sunset.minHours, p))}</strong>.
                     </p>
                   ) : (
-                    <p className="text-gray-600 text-sm">Fill in every box to see the preview.</p>
+                    <p className="text-gray-600 text-sm">Check the numbers above to see the preview.</p>
                   )}
                 </div>
               </section>
