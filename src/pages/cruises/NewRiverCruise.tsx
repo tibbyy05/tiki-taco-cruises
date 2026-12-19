@@ -1,6 +1,6 @@
 import CruisePage from '../../components/CruisePage';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, priceLines } from '../../lib/siteContent';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, priceLines, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -116,7 +116,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": `${PACKAGES['new-river'].minHours} hours`
+          "value": `${hoursLabel(PACKAGES['new-river'].minHours)}`
         },
         {
           "@type": "PropertyValue",
@@ -188,7 +188,7 @@ export default function NewRiverCruise() {
       }}
       pricing={{
         rate: priceLines().rate,
-        minimumHours: `${PACKAGES['new-river'].minHours} hours`,
+        minimumHours: `${hoursLabel(PACKAGES['new-river'].minHours)}`,
         minimumPrice: `${money(minimumPrice(PACKAGES['new-river'].minHours))}`,
         includedGuests: String(PRICING.includedGuests),
         maxCapacity: String(PRICING.maxGuests),

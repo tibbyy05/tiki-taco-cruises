@@ -56,6 +56,9 @@ export const NumberWord = (n: number) => {
 export const money = (n: number) =>
   `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
+/** 1 → "1 hour", 3 → "3 hours" */
+export const hoursLabel = (n: number) => (n === 1 ? '1 hour' : `${n} hours`);
+
 /** Price of the shortest allowed booking for a package. */
 export const minimumPrice = (minHours: number, p: Pricing = PRICING) => p.hourlyRate * minHours;
 

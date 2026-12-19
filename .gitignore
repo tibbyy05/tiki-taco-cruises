@@ -42,3 +42,4 @@ batch*-screenshots/
 logo-*-screenshots/
 final-*-screenshots/
 test-results/
+public/site-content.json

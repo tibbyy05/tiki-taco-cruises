@@ -1,10 +1,10 @@
 {
   "pricing": {
-    "minHours": 3,
-    "maxGuests": 18,
     "hourlyRate": 225,
-    "extraGuestFee": 60,
-    "includedGuests": 14
+    "minHours": 3,
+    "includedGuests": 14,
+    "maxGuests": 18,
+    "extraGuestFee": 60
   },
   "packages": {
     "new-river": {

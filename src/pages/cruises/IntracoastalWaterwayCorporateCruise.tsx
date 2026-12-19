@@ -1,6 +1,6 @@
 import CruisePage from '../../components/CruisePage';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, priceLines } from '../../lib/siteContent';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, priceLines, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -116,7 +116,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": `${PACKAGES['corporate'].minHours} hours`
+          "value": `${hoursLabel(PACKAGES['corporate'].minHours)}`
         },
         {
           "@type": "PropertyValue",
@@ -192,7 +192,7 @@ export default function IntracoastalWaterwayCorporateCruise() {
       }}
       pricing={{
         rate: priceLines().rate,
-        minimumHours: `${PACKAGES['corporate'].minHours} hours`,
+        minimumHours: `${hoursLabel(PACKAGES['corporate'].minHours)}`,
         minimumPrice: `${money(minimumPrice(PACKAGES['corporate'].minHours))}`,
         includedGuests: String(PRICING.includedGuests),
         maxCapacity: String(PRICING.maxGuests),

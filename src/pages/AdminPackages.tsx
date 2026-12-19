@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ExternalLink } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useBlocker } from 'react-router-dom';
+import { AlertTriangle, CheckCircle2, ExternalLink, Loader2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import AdminNav from '../components/AdminNav';
 import ConfirmDialog from '../components/ConfirmDialog';
@@ -9,7 +10,7 @@ import {
   PACKAGE_ORDER,
   SITE_CONTENT,
   extraGuestRange,
-  firstExtraGuest,
+  hoursLabel,
   minimumPrice,
   money,
   type PackageKey,
@@ -33,12 +34,14 @@ function problemWith(c: SiteContent): string | null {
   if (!whole(p.hourlyRate) || p.hourlyRate < 1) return 'Price per hour needs to be a whole dollar amount above $0.';
   if (!whole(p.minHours) || p.minHours < 1 || p.minHours > 12) return 'Minimum booking needs to be between 1 and 12 hours.';
   if (!whole(p.includedGuests) || p.includedGuests < 1) return 'Guests included needs to be at least 1.';
-  if (!whole(p.maxGuests) || p.maxGuests < p.includedGuests) return 'Most guests allowed can’t be lower than guests included.';
-  if (!whole(p.extraGuestFee) || p.extraGuestFee < 0) return 'Extra guest fee needs to be a whole dollar amount ($0 or more).';
-  const sunset = c.packages.sunset.minHours;
-  if (!whole(sunset) || sunset < 1 || sunset > 12) return 'Morning & sunset cruise length needs to be between 1 and 12 hours.';
+  if (!whole(p.maxGuests) || p.maxGuests > 200) return 'Most guests allowed needs to be a whole number.';
+  if (p.maxGuests <= p.includedGuests)
+    return 'Most guests allowed needs to be higher than guests included. To stop offering extra guests, contact Ai-genda.';
+  if (!whole(p.extraGuestFee) || p.extraGuestFee < 1)
+    return 'Extra guest fee needs to be a whole dollar amount of at least $1. To stop charging for extra guests, contact Ai-genda.';
   for (const { key } of PACKAGE_ORDER) {
     if (!c.packages[key].name.trim()) return 'Every package needs a name.';
+    if (!c.packages[key].tagline.trim()) return `Add a short description for “${c.packages[key].name.trim()}”.`;
   }
   return null;
 }
@@ -52,6 +55,8 @@ export default function AdminPackages() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [liveStatus, setLiveStatus] = useState<'idle' | 'updating' | 'live' | 'slow'>('idle');
+  const pollRef = useRef<number | null>(null);
 
   // The live row may be newer than the copy baked into this build.
   useEffect(() => {
@@ -81,13 +86,50 @@ export default function AdminPackages() {
     [saved, draft]
   );
 
-  // Warn before leaving with unsaved edits.
+  // Warn before leaving with unsaved edits: closing the tab, and moving to
+  // another admin page (the sidebar links are in-app navigation).
   useEffect(() => {
     if (!isDirty) return;
     const onLeave = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener('beforeunload', onLeave);
     return () => window.removeEventListener('beforeunload', onLeave);
   }, [isDirty]);
+  const blocker = useBlocker(
+    useCallback(
+      ({ currentLocation, nextLocation }: { currentLocation: { pathname: string }; nextLocation: { pathname: string } }) =>
+        isDirty && currentLocation.pathname !== nextLocation.pathname,
+      [isDirty]
+    )
+  );
+
+  // After a save, check the published copy until the website shows it.
+  const stopPolling = () => {
+    if (pollRef.current) window.clearInterval(pollRef.current);
+    pollRef.current = null;
+  };
+  useEffect(() => stopPolling, []);
+  const watchForLive = (expected: SiteContent) => {
+    stopPolling();
+    setLiveStatus('updating');
+    const wanted = JSON.stringify(expected);
+    const started = Date.now();
+    pollRef.current = window.setInterval(async () => {
+      try {
+        const res = await fetch(`/site-content.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok && JSON.stringify(await res.json()) === wanted) {
+          stopPolling();
+          setLiveStatus('live');
+          return;
+        }
+      } catch {
+        // keep trying
+      }
+      if (Date.now() - started > 10 * 60 * 1000) {
+        stopPolling();
+        setLiveStatus('slow');
+      }
+    }, 15000);
+  };
 
   const setPrice = (key: keyof SiteContent['pricing'], value: string) =>
     setDraft((d) => ({ ...d, pricing: { ...d.pricing, [key]: value === '' ? NaN : Number(value) } }));
@@ -103,6 +145,7 @@ export default function AdminPackages() {
 
   const requestSave = () => {
     setSuccessMessage('');
+    setLiveStatus('idle');
     const problem = problemWith(draft);
     if (problem) {
       setErrorMessage(problem);
@@ -121,11 +164,22 @@ export default function AdminPackages() {
         {
           name: draft.packages[key].name.trim(),
           tagline: draft.packages[key].tagline.trim(),
-          minHours: key === 'sunset' ? draft.packages.sunset.minHours : draft.pricing.minHours,
+          // Morning & sunset run at fixed times, so their length isn't editable here.
+          minHours: key === 'sunset' ? saved.packages.sunset.minHours : draft.pricing.minHours,
         },
       ])
     ) as SiteContent['packages'];
-    const next: SiteContent = { pricing: draft.pricing, packages };
+    const pr = draft.pricing;
+    const next: SiteContent = {
+      pricing: {
+        hourlyRate: pr.hourlyRate,
+        minHours: pr.minHours,
+        includedGuests: pr.includedGuests,
+        maxGuests: pr.maxGuests,
+        extraGuestFee: pr.extraGuestFee,
+      },
+      packages,
+    };
 
     const { data, error } = await supabase
       .from('tiki_site_content')
@@ -147,7 +201,8 @@ export default function AdminPackages() {
 
     setSaved(next);
     setDraft(next);
-    setSuccessMessage('Saved! The website will show your changes in about 3 minutes.');
+    setSuccessMessage('');
+    watchForLive(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -182,6 +237,24 @@ export default function AdminPackages() {
           )}
           {successMessage && (
             <div className="mb-6 rounded-lg border border-teal/40 bg-teal/10 text-navy px-4 py-3">{successMessage}</div>
+          )}
+          {liveStatus === 'updating' && (
+            <div className="mb-6 rounded-lg border border-navy/15 bg-white text-navy px-4 py-3 flex items-center gap-3" role="status">
+              <Loader2 className="w-5 h-5 animate-spin text-teal flex-shrink-0" />
+              <span>Saved. The website is updating now — this usually takes 2–4 minutes. You can leave this page.</span>
+            </div>
+          )}
+          {liveStatus === 'live' && (
+            <div className="mb-6 rounded-lg border border-teal/40 bg-teal/10 text-navy px-4 py-3 flex items-center gap-3" role="status">
+              <CheckCircle2 className="w-5 h-5 text-teal flex-shrink-0" />
+              <span><strong>Your changes are live</strong> on the website.</span>
+            </div>
+          )}
+          {liveStatus === 'slow' && (
+            <div className="mb-6 rounded-lg border border-coral/30 bg-coral/10 text-navy px-4 py-3" role="status">
+              Your changes are saved, but the website is taking longer than usual to update. Check again in a few
+              minutes — if they still aren’t showing, contact Ai-genda.
+            </div>
           )}
 
           <div className="mb-6 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-4 flex gap-3 text-navy">
@@ -220,22 +293,6 @@ export default function AdminPackages() {
                       <span className="block text-xs text-gray-500 mt-1">{help}</span>
                     </label>
                   ))}
-                  <label className="block">
-                    <span className="block text-sm font-semibold text-navy mb-1.5">Morning & sunset cruise length</span>
-                    <div className="flex items-center rounded-lg border border-navy/20 focus-within:ring-2 focus-within:ring-teal bg-white">
-                      <input
-                        type="number"
-                        inputMode="numeric"
-                        min={1}
-                        step={1}
-                        value={Number.isNaN(draft.packages.sunset.minHours) ? '' : draft.packages.sunset.minHours}
-                        onChange={(event) => setPackage('sunset', 'minHours', event.target.value)}
-                        className="w-full pl-4 pr-3 py-3 rounded-lg text-lg font-semibold text-navy focus:outline-none"
-                      />
-                      <span className="pr-4 text-navy/60 text-sm">hours</span>
-                    </div>
-                    <span className="block text-xs text-gray-500 mt-1">The shorter cruises have their own minimum.</span>
-                  </label>
                 </div>
 
                 <div className="mt-6 rounded-xl bg-sand/60 px-5 py-4">
@@ -244,8 +301,8 @@ export default function AdminPackages() {
                     <p className="text-navy">
                       {money(p.hourlyRate)} per hour with a {p.minHours}-hour minimum, so a {p.minHours}-hour cruise is{' '}
                       <strong>{money(minimumPrice(p.minHours, p))}</strong>. Covers {p.includedGuests} guests; the boat holds up
-                      to {p.maxGuests}, and guests {firstExtraGuest(p) <= p.maxGuests ? extraGuestRange(p) : '—'} are{' '}
-                      {money(p.extraGuestFee)} each. Morning & sunset cruises: {draft.packages.sunset.minHours} hours for{' '}
+                      to {p.maxGuests}, and guests {extraGuestRange(p)} are {money(p.extraGuestFee)} each. Morning & sunset
+                      cruises: {hoursLabel(draft.packages.sunset.minHours)} for{' '}
                       <strong>{money(minimumPrice(draft.packages.sunset.minHours, p))}</strong>.
                     </p>
                   ) : (
@@ -316,6 +373,16 @@ export default function AdminPackages() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={blocker.state === 'blocked'}
+        title="Leave without saving?"
+        message="Your changes on this page haven’t been saved yet."
+        confirmLabel="Leave without saving"
+        danger
+        onConfirm={() => blocker.proceed?.()}
+        onCancel={() => blocker.reset?.()}
+      />
 
       <ConfirmDialog
         open={confirmOpen}

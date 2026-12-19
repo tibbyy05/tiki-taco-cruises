@@ -1,6 +1,6 @@
 import CruisePage from '../../components/CruisePage';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, priceLines } from '../../lib/siteContent';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, priceLines, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -116,7 +116,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": `${PACKAGES['las-olas'].minHours} hours`
+          "value": `${hoursLabel(PACKAGES['las-olas'].minHours)}`
         },
         {
           "@type": "PropertyValue",
@@ -188,7 +188,7 @@ export default function LasOlasBoatTour() {
       }}
       pricing={{
         rate: priceLines().rate,
-        minimumHours: `${PACKAGES['las-olas'].minHours} hours`,
+        minimumHours: `${hoursLabel(PACKAGES['las-olas'].minHours)}`,
         minimumPrice: `${money(minimumPrice(PACKAGES['las-olas'].minHours))}`,
         includedGuests: String(PRICING.includedGuests),
         maxCapacity: String(PRICING.maxGuests),

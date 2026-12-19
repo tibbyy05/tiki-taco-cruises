@@ -8,7 +8,7 @@ import Footer from '../components/Footer';
 import SquareBooking from '../components/SquareBooking';
 import { productAggregateRatingSchema } from '../lib/reviewSchema';
 import CompactReviews from '../components/CompactReviews';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest } from '../lib/siteContent';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, hoursLabel } from '../lib/siteContent';
 
 const faqs = [
   {
@@ -146,7 +146,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": `${PACKAGES['pontoon'].minHours} hours`
+          "value": `${hoursLabel(PACKAGES['pontoon'].minHours)}`
         },
         {
           "@type": "PropertyValue",

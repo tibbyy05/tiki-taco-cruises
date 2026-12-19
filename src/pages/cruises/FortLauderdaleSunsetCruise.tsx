@@ -7,7 +7,7 @@ import Footer from '../../components/Footer';
 import SquareBooking from '../../components/SquareBooking';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
 import CompactReviews from '../../components/CompactReviews';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest } from '../../lib/siteContent';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -118,12 +118,12 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Duration",
-          "value": `${PACKAGES['sunset'].minHours} hours`
+          "value": `${hoursLabel(PACKAGES['sunset'].minHours)}`
         },
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": `${PACKAGES['sunset'].minHours} hours`
+          "value": `${hoursLabel(PACKAGES['sunset'].minHours)}`
         },
         {
           "@type": "PropertyValue",
@@ -271,7 +271,7 @@ export default function FortLauderdaleSunsetCruise() {
           </div>
           <div className="text-center">
             <div className="inline-block bg-coral/10 border-2 border-coral rounded-xl px-6 py-4">
-              <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">{`${money(PRICING.hourlyRate)} per hour · ${PACKAGES['sunset'].minHours} hours from ${money(minimumPrice(PACKAGES['sunset'].minHours))}`}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">{`${money(PRICING.hourlyRate)} per hour · ${hoursLabel(PACKAGES['sunset'].minHours)} from ${money(minimumPrice(PACKAGES['sunset'].minHours))}`}</div>
               <div className="text-ocean font-semibold text-base sm:text-lg mb-1">{`Up to ${PRICING.maxGuests} Guests`}</div>
               <div className="text-ocean/70 text-sm sm:text-base">
                 {`${PACKAGES['sunset'].minHours}-hour private cruise · ${PRICING.includedGuests} guests included · guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each`}

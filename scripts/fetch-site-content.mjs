@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const jsonPath = path.join(root, 'src/data/siteContent.json');
 const llmsPath = path.join(root, 'public/llms.txt');
+const publicJsonPath = path.join(root, 'public/site-content.json');
 
 // Netlify provides these as env vars; locally they come from .env.
 function env(name) {
@@ -22,22 +23,33 @@ function env(name) {
 }
 
 const PACKAGE_KEYS = ['new-river', 'north-bound', 'las-olas', 'corporate', 'sunset', 'pontoon'];
-const isWhole = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+const PRICE_KEYS = ['hourlyRate', 'minHours', 'includedGuests', 'maxGuests', 'extraGuestFee'];
+const inRange = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
 
+// Mirrors the admin form's rules (src/pages/AdminPackages.tsx), so anything
+// the owner can save also builds.
 function validate(row) {
   const p = row?.pricing;
   if (!p) return 'missing pricing';
-  if (!isWhole(p.hourlyRate, 1, 100000)) return 'bad hourlyRate';
-  if (!isWhole(p.minHours, 1, 24)) return 'bad minHours';
-  if (!isWhole(p.includedGuests, 1, 200)) return 'bad includedGuests';
-  if (!isWhole(p.maxGuests, p.includedGuests, 200)) return 'bad maxGuests';
-  if (!isWhole(p.extraGuestFee, 0, 100000)) return 'bad extraGuestFee';
+  if (!inRange(p.hourlyRate, 1, 100000)) return 'bad hourlyRate';
+  if (!inRange(p.minHours, 1, 24)) return 'bad minHours';
+  if (!inRange(p.includedGuests, 1, 200)) return 'bad includedGuests';
+  if (!inRange(p.maxGuests, p.includedGuests + 1, 200)) return 'bad maxGuests';
+  if (!inRange(p.extraGuestFee, 1, 100000)) return 'bad extraGuestFee';
   for (const key of PACKAGE_KEYS) {
     const pkg = row.packages?.[key];
-    if (!pkg?.name?.trim() || typeof pkg.tagline !== 'string' || !isWhole(pkg.minHours, 1, 24)) return `bad package ${key}`;
+    if (!pkg?.name?.trim() || !pkg?.tagline?.trim() || !inRange(pkg.minHours, 1, 24)) return `bad package ${key}`;
   }
   return null;
 }
+
+// Fixed key order, so the admin can compare the live copy with what it saved.
+const normalize = (row) => ({
+  pricing: Object.fromEntries(PRICE_KEYS.map((k) => [k, row.pricing[k]])),
+  packages: Object.fromEntries(
+    PACKAGE_KEYS.map((k) => [k, { name: row.packages[k].name, tagline: row.packages[k].tagline, minHours: row.packages[k].minHours }])
+  ),
+});
 
 const money = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -58,16 +70,21 @@ function updateLlms({ pricing: p, packages }) {
   fs.writeFileSync(llmsPath, text);
 }
 
+// Served at /site-content.json so the admin can tell when a save is live.
+function publish(content) {
+  fs.writeFileSync(jsonPath, `${JSON.stringify(content, null, 2)}\n`);
+  fs.writeFileSync(publicJsonPath, JSON.stringify(content));
+  updateLlms(content);
+}
+
 async function main() {
+  const onNetlify = process.env.NETLIFY === 'true';
   const url = env('VITE_SUPABASE_URL');
   const key = env('VITE_SUPABASE_ANON_KEY');
   const clientId = env('VITE_CLIENT_ID');
-  if (!url || !key || !clientId) {
-    console.warn('[site-content] Supabase env missing — using committed siteContent.json');
-    return;
-  }
 
   try {
+    if (!url || !key || !clientId) throw new Error('Supabase env missing');
     const res = await fetch(`${url}/rest/v1/tiki_site_content?select=pricing,packages&client_id=eq.${clientId}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
       signal: AbortSignal.timeout(15000),
@@ -77,12 +94,18 @@ async function main() {
     const problem = validate(row);
     if (problem) throw new Error(problem);
 
-    const content = { pricing: row.pricing, packages: Object.fromEntries(PACKAGE_KEYS.map((k) => [k, row.packages[k]])) };
-    fs.writeFileSync(jsonPath, `${JSON.stringify(content, null, 2)}\n`);
-    updateLlms(content);
+    const content = normalize(row);
+    publish(content);
     console.log(`[site-content] ${money(content.pricing.hourlyRate)}/hr, ${content.pricing.minHours}h min — written to siteContent.json and llms.txt`);
   } catch (error) {
+    // On Netlify, fail the build: the last good deploy stays live, instead of
+    // the committed fallback silently undoing the owner's latest prices.
+    if (onNetlify) {
+      console.error(`[site-content] Could not load prices (${error.message}) — failing the build so the live site keeps its current prices`);
+      process.exit(1);
+    }
     console.warn(`[site-content] Could not load prices (${error.message}) — using committed siteContent.json`);
+    publish(normalize(JSON.parse(fs.readFileSync(jsonPath, 'utf8'))));
   }
 }
 

@@ -5,7 +5,7 @@ import SEO from '../../components/SEO';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import SquareBooking from '../../components/SquareBooking';
-import { PRICING, PACKAGES, money, numberWord, minimumPrice, firstExtraGuest, priceLines } from '../../lib/siteContent';
+import { PRICING, PACKAGES, money, numberWord, minimumPrice, firstExtraGuest, priceLines, hoursLabel } from '../../lib/siteContent';
 
 interface CruiseCard {
   title: string;
@@ -20,7 +20,7 @@ interface CruiseCard {
 const HOURLY_PRICING = {
   duration: `${PRICING.minHours} Hr Minimum`,
   capacity: `Up to ${PRICING.maxGuests} Guests (${PRICING.includedGuests} included)`,
-  price: `${money(PRICING.hourlyRate)}/hour · ${PRICING.minHours} hours from ${money(minimumPrice(PRICING.minHours))} · up to ${PRICING.maxGuests} guests (${PRICING.includedGuests} included, guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each)`,
+  price: `${money(PRICING.hourlyRate)}/hour · ${hoursLabel(PRICING.minHours)} from ${money(minimumPrice(PRICING.minHours))} · up to ${PRICING.maxGuests} guests (${PRICING.includedGuests} included, guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each)`,
 };
 
 const featuredCruises: CruiseCard[] = [
