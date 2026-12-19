@@ -1,5 +1,6 @@
 import CruisePage from '../../components/CruisePage';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, priceLines } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -110,27 +111,27 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Duration",
-          "value": "Booked hourly (3 hour minimum)"
+          "value": `Booked hourly (${PACKAGES['north-bound'].minHours} hour minimum)`
         },
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": "3 hours"
+          "value": `${PACKAGES['north-bound'].minHours} hours`
         },
         {
           "@type": "PropertyValue",
           "name": "Included guests",
-          "value": "Up to 14 passengers"
+          "value": `Up to ${PRICING.includedGuests} passengers`
         },
         {
           "@type": "PropertyValue",
           "name": "Maximum capacity",
-          "value": "18 passengers"
+          "value": `${PRICING.maxGuests} passengers`
         },
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": "USD 60 per person"
+          "value": `USD ${PRICING.extraGuestFee} per person`
         },
         {
           "@type": "PropertyValue",
@@ -147,14 +148,14 @@ const jsonLd = {
         "@type": "Offer",
         "@id": "https://tikitacocruises.com/north-bound-scenic-cruise/#offer",
         "url": "https://tikitacocruises.com/north-bound-scenic-cruise/",
-        "price": "225",
+        "price": String(PRICING.hourlyRate),
         "priceCurrency": "USD",
         "seller": {
           "@id": "https://tikitacocruises.com/#business"
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "225",
+          "price": String(PRICING.hourlyRate),
           "priceCurrency": "USD",
           "unitCode": "HUR",
           "unitText": "hour",
@@ -163,7 +164,7 @@ const jsonLd = {
             "value": 1,
             "unitCode": "HUR"
           },
-          "description": "Starting price per hour. Three-hour minimum booking."
+          "description": `Starting price per hour. ${NumberWord(PACKAGES['north-bound'].minHours)}-hour minimum booking.`
         }
       }
     }
@@ -186,12 +187,12 @@ export default function NorthBoundScenicCruise() {
         backgroundImage: '/Sandbar.png',
       }}
       pricing={{
-        rate: '$225 per hour',
-        minimumHours: '3 hours',
-        minimumPrice: '$675',
-        includedGuests: '14',
-        maxCapacity: '18',
-        extraGuestFee: '$60 each',
+        rate: priceLines().rate,
+        minimumHours: `${PACKAGES['north-bound'].minHours} hours`,
+        minimumPrice: `${money(minimumPrice(PACKAGES['north-bound'].minHours))}`,
+        includedGuests: String(PRICING.includedGuests),
+        maxCapacity: String(PRICING.maxGuests),
+        extraGuestFee: `${money(PRICING.extraGuestFee)} each`,
         startTimes: ['10:00 AM', '2:00 PM'],
       }}
       highlights={[

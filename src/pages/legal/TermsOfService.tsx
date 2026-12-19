@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import LegalPage from '../../components/LegalPage';
+import { PRICING, money, numberWord, firstExtraGuest } from '../../lib/siteContent';
 
 export default function TermsOfService() {
   return (
@@ -25,10 +26,10 @@ export default function TermsOfService() {
 
       <h2>Pricing and Guests</h2>
       <ul>
-        <li>Cruises start at <strong>$225 per hour</strong>, with a <strong>three-hour minimum</strong> booking.</li>
-        <li>The base rate covers <strong>14 guests</strong>.</li>
-        <li>Guests 15 through 18 are <strong>$60 each</strong>.</li>
-        <li>The vessel&rsquo;s <strong>maximum capacity is 18 guests</strong>, which cannot be exceeded under any circumstances.</li>
+        <li>Cruises start at <strong>{money(PRICING.hourlyRate)} per hour</strong>, with a <strong>{numberWord(PRICING.minHours)}-hour minimum</strong> booking.</li>
+        <li>The base rate covers <strong>{PRICING.includedGuests} guests</strong>.</li>
+        <li>Guests {firstExtraGuest()} through {PRICING.maxGuests} are <strong>{money(PRICING.extraGuestFee)} each</strong>.</li>
+        <li>The vessel&rsquo;s <strong>maximum capacity is {PRICING.maxGuests} guests</strong>, which cannot be exceeded under any circumstances.</li>
       </ul>
       <p>
         Prices shown on this site are current at the time of publication and may change. The price confirmed at

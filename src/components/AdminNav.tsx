@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowLeft, BarChart3, FileText, Home, Image as ImageIcon, LogOut, Menu, UserCircle, X } from 'lucide-react';
+import { ArrowLeft, BarChart3, FileText, Home, Image as ImageIcon, LogOut, Menu, Tag, UserCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface AdminNavProps {
@@ -11,6 +11,7 @@ interface AdminNavProps {
 const NAV_ITEMS = [
   { to: '/admin/home', label: 'Home', icon: Home },
   { to: '/admin/analytics', label: 'Stats', icon: BarChart3 },
+  { to: '/admin/packages', label: 'Prices', icon: Tag },
   { to: '/admin/gallery', label: 'Photos', icon: ImageIcon },
   { to: '/admin/blog', label: 'Blog', icon: FileText },
   { to: '/admin/account', label: 'Account', icon: UserCircle },

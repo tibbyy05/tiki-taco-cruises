@@ -5,6 +5,7 @@ import SEO from '../../components/SEO';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import SquareBooking from '../../components/SquareBooking';
+import { PRICING, PACKAGES, money, numberWord, minimumPrice, firstExtraGuest, priceLines } from '../../lib/siteContent';
 
 interface CruiseCard {
   title: string;
@@ -17,30 +18,30 @@ interface CruiseCard {
 }
 
 const HOURLY_PRICING = {
-  duration: '3 Hr Minimum',
-  capacity: 'Up to 18 Guests (14 included)',
-  price: '$225/hour · 3 hours from $675 · up to 18 guests (14 included, guests 15–18 are $60 each)',
+  duration: `${PRICING.minHours} Hr Minimum`,
+  capacity: `Up to ${PRICING.maxGuests} Guests (${PRICING.includedGuests} included)`,
+  price: `${money(PRICING.hourlyRate)}/hour · ${PRICING.minHours} hours from ${money(minimumPrice(PRICING.minHours))} · up to ${PRICING.maxGuests} guests (${PRICING.includedGuests} included, guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each)`,
 };
 
 const featuredCruises: CruiseCard[] = [
   {
-    title: 'Las Olas & Intracoastal Party Cruise',
+    title: PACKAGES['las-olas'].name,
     path: '/las-olas-boat-tour/',
-    subtext: 'Luxury views with a social, high-energy vibe',
+    subtext: PACKAGES['las-olas'].tagline,
     bullets: ['Las Olas Boulevard views', 'Waterfront mansions & yachts', 'Perfect for parties & groups'],
     ...HOURLY_PRICING,
   },
   {
-    title: 'Northbound Sandbar & Scenic Cruise',
+    title: PACKAGES['north-bound'].name,
     path: '/north-bound-scenic-cruise/',
-    subtext: 'Swim, float, and relax at a Fort Lauderdale sandbar',
+    subtext: PACKAGES['north-bound'].tagline,
     bullets: ['Popular Fort Lauderdale sandbar stop', 'Swimming, floating & relaxing', 'Scenic Intracoastal views'],
     ...HOURLY_PRICING,
   },
   {
-    title: 'Corporate & Private Event Cruise',
+    title: PACKAGES['corporate'].name,
     path: '/intracoastal-waterway-corporate-cruise/',
-    subtext: 'A unique setting for team outings and client events',
+    subtext: PACKAGES['corporate'].tagline,
     bullets: ['Private, customizable experience', 'Great for team building or hosting', 'Relaxed, upscale environment'],
     ...HOURLY_PRICING,
   },
@@ -48,28 +49,28 @@ const featuredCruises: CruiseCard[] = [
 
 const allCruises: CruiseCard[] = [
   {
-    title: 'New River Historic Cruise',
+    title: PACKAGES['new-river'].name,
     path: '/new-river-cruise/',
     subtext: 'Cruise through the heart of Fort Lauderdale along the New River, passing historic landmarks, downtown views, and waterfront homes. This route is ideal for those looking for a more relaxed, scenic experience with a touch of local history.',
     bullets: ['Historic downtown Fort Lauderdale views', 'Waterfront homes & hidden canals', 'Calm, scenic cruising route', 'Great for sightseeing & photos'],
     ...HOURLY_PRICING,
   },
   {
-    title: 'Northbound Sandbar & Scenic Cruise',
+    title: PACKAGES['north-bound'].name,
     path: '/north-bound-scenic-cruise/',
     subtext: "Head north along the Intracoastal for a mix of sightseeing and fun. This cruise often includes a stop at one of Fort Lauderdale's popular sandbars, making it perfect for swimming, relaxing, and socializing.",
     bullets: ['Popular Fort Lauderdale sandbar stop', 'Swimming, floating & relaxing', 'Scenic Intracoastal views', 'Social, laid-back atmosphere'],
     ...HOURLY_PRICING,
   },
   {
-    title: 'Las Olas & Intracoastal Party Cruise',
+    title: PACKAGES['las-olas'].name,
     path: '/las-olas-boat-tour/',
     subtext: 'Take in iconic Las Olas views while enjoying a lively, social cruise experience. This route is popular for celebrations, group outings, and anyone looking to combine sightseeing with a party atmosphere.',
     bullets: ['Las Olas Boulevard views', 'Luxury yachts & waterfront estates', 'Perfect for groups & celebrations', 'Music, drinks & social vibe'],
     ...HOURLY_PRICING,
   },
   {
-    title: 'Corporate & Private Event Cruise',
+    title: PACKAGES['corporate'].name,
     path: '/intracoastal-waterway-corporate-cruise/',
     subtext: 'Host your next event on the water with a fully customizable cruise. Ideal for corporate outings, client entertainment, or private group gatherings.',
     bullets: ['Private, customizable experience', 'Great for team outings & events', 'Comfortable, upscale setting', 'Easy group planning'],
@@ -227,10 +228,10 @@ export default function CruiseDestinations() {
               </div>
               <div className="order-2 md:order-2">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ocean mb-3">
-                  2-Hour Morning & Sunset Cruises
+                  {PACKAGES['sunset'].name}
                 </h2>
                 <h3 className="text-xl sm:text-2xl text-ocean/80 mb-5 font-medium">
-                  Short, scenic, and easy to fit into your day
+                  {PACKAGES['sunset'].tagline}
                 </h3>
                 <p className="text-ocean/70 text-lg mb-6">
                   Enjoy a 2-hour cruise along the Intracoastal to either start your morning on the water or catch a Fort Lauderdale sunset.
@@ -239,7 +240,7 @@ export default function CruiseDestinations() {
                   {[
                     'Morning Cruise: 8:00 AM – 10:00 AM',
                     'Sunset Cruise: 6:00 PM – 8:00 PM',
-                    'Starting at $225/hour (3 hour minimum)',
+                    priceLines(PACKAGES['sunset'].minHours).startingAt,
                     'Great for smaller groups or tighter schedules',
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
@@ -276,20 +277,20 @@ export default function CruiseDestinations() {
               </div>
               <div className="order-2 md:order-1">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ocean mb-3">
-                  Pontoon Boat Rental
+                  {PACKAGES['pontoon'].name}
                 </h2>
                 <h3 className="text-xl sm:text-2xl text-ocean/80 mb-5 font-medium">
-                  Rent the boat by the hour and make it your day
+                  {PACKAGES['pontoon'].tagline}
                 </h3>
                 <p className="text-ocean/70 text-lg mb-6">
                   Prefer to build your own trip? Rent our private tiki-style pontoon with a licensed captain and go where your group wants — sandbars, the New River, or the Intracoastal.
                 </p>
                 <ul className="space-y-3 mb-8">
                   {[
-                    'Up to 18 guests · 14 included · guests 15–18 are $60 each · always private',
+                    `${priceLines().guests} · always private`,
                     'Captain & fuel included — no license needed',
                     'BYOB with cooler & ice on board',
-                    'Starting at $225/hour (3 hour minimum)',
+                    priceLines(PACKAGES['pontoon'].minHours).startingAt,
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <Check className="w-5 h-5 text-coral flex-shrink-0 mt-1" />
@@ -390,7 +391,7 @@ export default function CruiseDestinations() {
               <p>
                 All our destinations depart from The Hilton Marina (1881 SE 17th St, Fort Lauderdale) and include
                 a professional USCG Licensed Captain, premium amenities, fuel, and all safety equipment. Cruises are
-                booked by the hour with a three-hour minimum, so you can customize your Fort Lauderdale pontoon
+                booked by the hour with a {numberWord(PRICING.minHours)}-hour minimum, so you can customize your Fort Lauderdale pontoon
                 experience to match your preferences and budget.
               </p>
               <p>

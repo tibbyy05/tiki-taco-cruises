@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Phone, Users, Clock, Anchor, Snowflake, Fuel, Music2 } from 'lucide-react';
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../data/mockData';
+import { PRICING } from '../lib/siteContent';
 
 const slides = [
   { src: '/hero-slide-1.jpg', alt: 'Guests boarding a Tiki Taco cruise at the dock in Fort Lauderdale' },
@@ -64,7 +65,7 @@ function HeroCarousel() {
 }
 
 const features = [
-  { icon: Users, title: 'Up to 18 Guests', lines: ['Up to 18', 'Guests'], detail: 'Private group cruises' },
+  { icon: Users, title: `Up to ${PRICING.maxGuests} Guests`, lines: [`Up to ${PRICING.maxGuests}`, 'Guests'], detail: 'Private group cruises' },
   { icon: Fuel, title: 'Fuel Included', lines: ['Fuel', 'Included'], detail: 'No hidden fees or surprises' },
   { icon: Anchor, title: 'Licensed Captain', lines: ['Licensed', 'Captain'], detail: 'USCG Licensed & Experienced' },
   { icon: Snowflake, title: 'Ice & Cooler', lines: ['Ice & Cooler', 'Included'], detail: 'Included at no extra charge' },
@@ -125,7 +126,7 @@ export default function Hero() {
         <div className="max-w-[1400px] mx-auto w-full px-5 sm:px-8 lg:px-12 pt-0 sm:pt-7 lg:pt-44 pb-4 lg:pb-10 grid lg:grid-cols-[1fr_1.7fr] items-center gap-10 lg:gap-12">
           <div className="max-w-xl mx-auto lg:mx-0 text-center lg:text-left text-white">
             <p className="text-[0.68rem] sm:text-xs font-semibold tracking-[0.25em] uppercase text-[#38BDF8] lg:text-white/85 mb-2 sm:mb-4">
-              Private <span className="text-[#38BDF8] lg:text-coral">•</span> Captained <span className="text-[#38BDF8] lg:text-coral">•</span> Up to 18 Guests
+              Private <span className="text-[#38BDF8] lg:text-coral">•</span> Captained <span className="text-[#38BDF8] lg:text-coral">•</span> Up to {PRICING.maxGuests} Guests
             </p>
             <h1 className="font-bold leading-[1.05] text-[2.15rem] sm:text-6xl lg:text-[3.6rem] mb-2.5 sm:mb-5">
               Your Private Tiki Cruise{' '}

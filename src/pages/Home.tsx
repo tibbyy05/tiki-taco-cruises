@@ -12,6 +12,7 @@ import LocationSection from '../components/LocationSection';
 import Footer from '../components/Footer';
 import ScrollReveal from '../components/ScrollReveal';
 import { productAggregateRatingSchema } from '../lib/reviewSchema';
+import { PRICING, PACKAGES, money, minimumPrice, priceLines } from '../lib/siteContent';
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -28,7 +29,7 @@ const localBusinessSchema = {
       ],
       "telephone": "+1-954-764-4344",
       "email": "tikitacocruises@gmail.com",
-      "priceRange": "$675-$1400",
+      "priceRange": `From ${money(minimumPrice(PRICING.minHours))}`,
       "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
       "address": {
         "@type": "PostalAddress",
@@ -140,29 +141,29 @@ const trustBadges = [
 
 const popularCruises = [
   {
-    title: 'New River Historic Cruise',
-    subtext: 'Cruise through downtown Fort Lauderdale with a touch of local history',
+    title: PACKAGES['new-river'].name,
+    subtext: PACKAGES['new-river'].tagline,
     link: '/new-river-cruise/',
     image: '/new-river-tile.jpg',
     bullets: [
       'Historic downtown & New River landmarks',
       'Waterfront homes, yachts & hidden canals',
       'Calm, scenic cruising route',
-      'Up to 18 guests · 14 included · guests 15–18 are $60 each',
-      'Starting at $225/hour (3 hour minimum)',
+      priceLines().guests,
+      priceLines().startingAt,
     ],
   },
   {
-    title: 'Northbound Sandbar & Scenic Cruise',
-    subtext: 'Swim, float, and relax at a Fort Lauderdale sandbar',
+    title: PACKAGES['north-bound'].name,
+    subtext: PACKAGES['north-bound'].tagline,
     link: '/north-bound-scenic-cruise/',
     image: '/northbound-sandbar-tile.jpg',
     bullets: [
       'Popular Fort Lauderdale sandbar stop',
       'Swimming, floating & relaxing',
       'Scenic Intracoastal views',
-      'Up to 18 guests · 14 included · guests 15–18 are $60 each',
-      'Starting at $225/hour (3 hour minimum)',
+      priceLines().guests,
+      priceLines().startingAt,
     ],
   },
   {
@@ -174,8 +175,8 @@ const popularCruises = [
       'Relaxing Intracoastal Waterway ride',
       'Panoramic skyline & waterfront views',
       'Perfect for groups & celebrations',
-      'Up to 18 guests · 14 included · guests 15–18 are $60 each',
-      'Starting at $225/hour (3 hour minimum)',
+      priceLines().guests,
+      priceLines().startingAt,
     ],
   },
 ];

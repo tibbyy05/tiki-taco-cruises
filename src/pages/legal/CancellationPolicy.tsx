@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import LegalPage from '../../components/LegalPage';
+import { PRICING, money, firstExtraGuest } from '../../lib/siteContent';
 
 export default function CancellationPolicy() {
   return (
@@ -50,8 +51,8 @@ export default function CancellationPolicy() {
 
       <h2>Guest Numbers</h2>
       <p>
-        Your booking covers 14 guests, with guests 15 through 18 at $60 each up to the vessel&rsquo;s
-        maximum of 18. Let us know in advance if your numbers change so we can prepare the boat and confirm your
+        Your booking covers {PRICING.includedGuests} guests, with guests {firstExtraGuest()} through {PRICING.maxGuests} at {money(PRICING.extraGuestFee)} each up to the vessel&rsquo;s
+        maximum of {PRICING.maxGuests}. Let us know in advance if your numbers change so we can prepare the boat and confirm your
         total. Full booking terms are in our <Link to="/terms-of-service/">Terms of Service</Link>.
       </p>
 

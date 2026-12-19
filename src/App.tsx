@@ -16,6 +16,7 @@ const AdminBlogEditor = lazy(() => import('./pages/AdminBlogEditor'));
 const AdminAccount = lazy(() => import('./pages/AdminAccount'));
 const AdminAnalytics = lazy(() => import('./pages/AdminAnalytics'));
 const AdminHome = lazy(() => import('./pages/AdminHome'));
+const AdminPackages = lazy(() => import('./pages/AdminPackages'));
 
 const adminFallback = (
   <div className="min-h-screen flex items-center justify-center bg-sand text-navy">
@@ -64,6 +65,7 @@ export const routes: RouteRecord[] = [
         element: wrap(<Suspense fallback={adminFallback}><AdminLogin /></Suspense>),
       },
       { path: 'admin/home', element: adminPage(<AdminHome />) },
+      { path: 'admin/packages', element: adminPage(<AdminPackages />) },
       { path: 'admin/gallery', element: adminPage(<AdminGallery />) },
       { path: 'admin/blog', element: adminPage(<AdminBlog />) },
       { path: 'admin/blog/new', element: adminPage(<AdminBlogEditor />) },

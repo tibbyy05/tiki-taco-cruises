@@ -8,12 +8,13 @@ import Footer from '../components/Footer';
 import SquareBooking from '../components/SquareBooking';
 import { productAggregateRatingSchema } from '../lib/reviewSchema';
 import CompactReviews from '../components/CompactReviews';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest } from '../lib/siteContent';
 
 const faqs = [
   {
     question: 'How much does it cost to rent a pontoon boat in Fort Lauderdale?',
     answer:
-      'Our private captained pontoon rental is $225 per hour with a 3-hour minimum — a 3-hour rental is $675. That covers 14 guests; the boat holds up to 18, and guests 15 through 18 are $60 each. Fuel, cooler, ice, and your licensed captain are all included — no hidden fees.',
+      `Our private captained pontoon rental is ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['pontoon'].minHours}-hour minimum — a ${PACKAGES['pontoon'].minHours}-hour rental is ${money(minimumPrice(PACKAGES['pontoon'].minHours))}. That covers ${PRICING.includedGuests} guests; the boat holds up to ${PRICING.maxGuests}, and guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each. Fuel, cooler, ice, and your licensed captain are all included — no hidden fees.`,
   },
   {
     question: 'Do I need a boating license to rent the pontoon?',
@@ -23,7 +24,7 @@ const faqs = [
   {
     question: 'How many people fit on the pontoon boat?',
     answer:
-      'Your booking covers 14 guests, and the boat comfortably holds up to 18 — guests 15 through 18 are $60 each. Every cruise is private — it’s always just your group on board.',
+      `Your booking covers ${PRICING.includedGuests} guests, and the boat comfortably holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each. Every cruise is private — it’s always just your group on board.`,
   },
   {
     question: 'Can we bring our own food and drinks?',
@@ -145,22 +146,22 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": "3 hours"
+          "value": `${PACKAGES['pontoon'].minHours} hours`
         },
         {
           "@type": "PropertyValue",
           "name": "Included guests",
-          "value": "Up to 14 passengers"
+          "value": `Up to ${PRICING.includedGuests} passengers`
         },
         {
           "@type": "PropertyValue",
           "name": "Maximum capacity",
-          "value": "18 passengers"
+          "value": `${PRICING.maxGuests} passengers`
         },
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": "USD 60 per person"
+          "value": `USD ${PRICING.extraGuestFee} per person`
         },
         {
           "@type": "PropertyValue",
@@ -177,14 +178,14 @@ const jsonLd = {
         "@type": "Offer",
         "@id": "https://tikitacocruises.com/pontoon-boat-rental-fort-lauderdale/#offer",
         "url": "https://tikitacocruises.com/pontoon-boat-rental-fort-lauderdale/",
-        "price": "225",
+        "price": String(PRICING.hourlyRate),
         "priceCurrency": "USD",
         "seller": {
           "@id": "https://tikitacocruises.com/#business"
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "225",
+          "price": String(PRICING.hourlyRate),
           "priceCurrency": "USD",
           "unitCode": "HUR",
           "unitText": "hour",
@@ -193,7 +194,7 @@ const jsonLd = {
             "value": 1,
             "unitCode": "HUR"
           },
-          "description": "Starting price per hour. Three-hour minimum booking."
+          "description": `Starting price per hour. ${NumberWord(PACKAGES['pontoon'].minHours)}-hour minimum booking.`
         }
       }
     },
@@ -254,7 +255,7 @@ export default function PontoonBoatRental() {
     <div className="min-h-screen">
       <SEO
         title="Pontoon Boat Rental Fort Lauderdale | Private & Captained"
-        description="Rent a private captained pontoon boat in Fort Lauderdale for up to 18 guests. BYOB, cooler & ice, fuel included. Sandbars, Intracoastal & New River. From $225/hour."
+        description={`Rent a private captained pontoon boat in Fort Lauderdale for up to ${PRICING.maxGuests} guests. BYOB, cooler & ice, fuel included. Sandbars, Intracoastal & New River. From ${money(PRICING.hourlyRate)}/hour.`}
         canonical="https://tikitacocruises.com/pontoon-boat-rental-fort-lauderdale/"
         jsonLd={jsonLd}
         extraJsonLd={productAggregateRatingSchema}
@@ -276,7 +277,7 @@ export default function PontoonBoatRental() {
           <div className="text-center text-white max-w-4xl mx-auto w-full">
             <div className="inline-flex items-center gap-2 bg-coral/90 backdrop-blur-sm px-4 py-2 rounded-full mb-4 text-sm sm:text-base">
               <Users className="w-4 h-4" />
-              <span>Up to 18 Guests · Captain Included</span>
+              <span>{`Up to ${PRICING.maxGuests} Guests · Captain Included`}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 tracking-tight leading-tight">
               Pontoon Boat Rental in Fort Lauderdale
@@ -314,8 +315,8 @@ export default function PontoonBoatRental() {
           </h2>
           <div className="text-center mb-8">
             <div className="inline-block bg-coral/10 border-2 border-coral rounded-xl px-6 py-4">
-              <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">Starting at $225/hour (3 hour minimum)</div>
-              <div className="text-ocean/70 text-sm sm:text-base">Private captained rental · up to 14 passengers included · additional guests $60/person (max 18)</div>
+              <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">{`Starting at ${money(PRICING.hourlyRate)}/hour (${PACKAGES['pontoon'].minHours} hour minimum)`}</div>
+              <div className="text-ocean/70 text-sm sm:text-base">{`Private captained rental · up to ${PRICING.includedGuests} passengers included · additional guests ${money(PRICING.extraGuestFee)}/person (max ${PRICING.maxGuests})`}</div>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -341,7 +342,7 @@ export default function PontoonBoatRental() {
             The Boat: A Tiki-Style Party Pontoon
           </h2>
           <p className="text-ocean/80 text-base sm:text-lg max-w-3xl mx-auto text-center mb-8 sm:mb-12">
-            Our pontoon is built for Fort Lauderdale days on the water — a stable, spacious deck boat with tiki-bar styling, room for up to 18 guests, and everything your group needs already on board.
+            Our pontoon is built for Fort Lauderdale days on the water — a stable, spacious deck boat with tiki-bar styling, room for up to {PRICING.maxGuests} guests, and everything your group needs already on board.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {amenities.map((feature, index) => {

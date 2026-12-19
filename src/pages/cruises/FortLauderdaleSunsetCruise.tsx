@@ -7,6 +7,7 @@ import Footer from '../../components/Footer';
 import SquareBooking from '../../components/SquareBooking';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
 import CompactReviews from '../../components/CompactReviews';
+import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -117,27 +118,27 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Duration",
-          "value": "2 hours"
+          "value": `${PACKAGES['sunset'].minHours} hours`
         },
         {
           "@type": "PropertyValue",
           "name": "Minimum booking",
-          "value": "2 hours"
+          "value": `${PACKAGES['sunset'].minHours} hours`
         },
         {
           "@type": "PropertyValue",
           "name": "Included guests",
-          "value": "Up to 14 passengers"
+          "value": `Up to ${PRICING.includedGuests} passengers`
         },
         {
           "@type": "PropertyValue",
           "name": "Maximum capacity",
-          "value": "18 passengers"
+          "value": `${PRICING.maxGuests} passengers`
         },
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": "USD 60 per person"
+          "value": `USD ${PRICING.extraGuestFee} per person`
         },
         {
           "@type": "PropertyValue",
@@ -159,14 +160,14 @@ const jsonLd = {
         "@type": "Offer",
         "@id": "https://tikitacocruises.com/fort-lauderdale-sunset-cruise/#offer",
         "url": "https://tikitacocruises.com/fort-lauderdale-sunset-cruise/",
-        "price": "225",
+        "price": String(PRICING.hourlyRate),
         "priceCurrency": "USD",
         "seller": {
           "@id": "https://tikitacocruises.com/#business"
         },
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "225",
+          "price": String(PRICING.hourlyRate),
           "priceCurrency": "USD",
           "unitCode": "HUR",
           "unitText": "hour",
@@ -175,7 +176,7 @@ const jsonLd = {
             "value": 1,
             "unitCode": "HUR"
           },
-          "description": "Starting price per hour. Two-hour minimum booking."
+          "description": `Starting price per hour. ${NumberWord(PACKAGES['sunset'].minHours)}-hour minimum booking.`
         }
       }
     }
@@ -270,10 +271,10 @@ export default function FortLauderdaleSunsetCruise() {
           </div>
           <div className="text-center">
             <div className="inline-block bg-coral/10 border-2 border-coral rounded-xl px-6 py-4">
-              <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">$225 per hour &middot; 2 hours from $450</div>
-              <div className="text-ocean font-semibold text-base sm:text-lg mb-1">Up to 18 Guests</div>
+              <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">{`${money(PRICING.hourlyRate)} per hour · ${PACKAGES['sunset'].minHours} hours from ${money(minimumPrice(PACKAGES['sunset'].minHours))}`}</div>
+              <div className="text-ocean font-semibold text-base sm:text-lg mb-1">{`Up to ${PRICING.maxGuests} Guests`}</div>
               <div className="text-ocean/70 text-sm sm:text-base">
-                2-hour private cruise &middot; 14 guests included &middot; guests 15&ndash;18 are $60 each
+                {`${PACKAGES['sunset'].minHours}-hour private cruise · ${PRICING.includedGuests} guests included · guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each`}
               </div>
             </div>
           </div>

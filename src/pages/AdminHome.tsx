@@ -8,6 +8,7 @@ import {
   Image as ImageIcon,
   LifeBuoy,
   Phone,
+  Tag,
   Users,
 } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -102,6 +103,7 @@ export default function AdminHome() {
 
   const actions = [
     { to: '/admin/blog/new', icon: FileText, title: 'Write a blog post', text: 'Type an idea and the AI writes the full post.' },
+    { to: '/admin/packages', icon: Tag, title: 'Change prices', text: 'Hourly price, guests, and package names.' },
     { to: '/admin/gallery', icon: ImageIcon, title: 'Add photos', text: photoCount !== null ? `${photoCount} photos and videos on the website now.` : 'Show off your latest trips.' },
     { to: '/admin/analytics', icon: BarChart3, title: 'See all stats', text: 'Visitors, calls, Google rankings and more.' },
   ];
@@ -152,7 +154,7 @@ export default function AdminHome() {
 
           <section className="mb-8">
             <h2 className="text-lg font-bold text-navy mb-3">What would you like to do?</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               {actions.map(({ to, icon: Icon, title, text }) => (
                 <Link
                   key={to}
@@ -203,7 +205,7 @@ export default function AdminHome() {
               <LifeBuoy className="w-8 h-8 text-coral mb-3" />
               <h2 className="text-lg font-bold mb-2">Need a hand?</h2>
               <p className="text-white/85 text-sm mb-4">
-                For changes to prices, cruise pages or anything else on the website, contact Ai-genda.
+                For bigger changes, like new pages, photos on cruise pages or anything that isn’t here, contact Ai-genda.
               </p>
               <a
                 href="mailto:contact.aigenda@gmail.com"

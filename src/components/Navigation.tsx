@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ChevronDown, Phone } from 'lucide-react';
+import { PACKAGES } from '../lib/siteContent';
 
 const cruisesSubmenu = [
   { to: '/cruise-destinations/', label: 'All Cruise Destinations', highlight: true },
-  { to: '/new-river-cruise/', label: 'New River Historic Cruise' },
-  { to: '/north-bound-scenic-cruise/', label: 'Northbound Sandbar & Scenic Cruise' },
-  { to: '/las-olas-boat-tour/', label: 'Las Olas & Intracoastal Party Cruise' },
-  { to: '/intracoastal-waterway-corporate-cruise/', label: 'Corporate & Private Event Cruise' },
-  { to: '/fort-lauderdale-sunset-cruise/', label: '2-Hour Morning & Sunset Cruises' },
-  { to: '/pontoon-boat-rental-fort-lauderdale/', label: 'Pontoon Boat Rental' },
+  { to: '/new-river-cruise/', label: PACKAGES['new-river'].name },
+  { to: '/north-bound-scenic-cruise/', label: PACKAGES['north-bound'].name },
+  { to: '/las-olas-boat-tour/', label: PACKAGES['las-olas'].name },
+  { to: '/intracoastal-waterway-corporate-cruise/', label: PACKAGES['corporate'].name },
+  { to: '/fort-lauderdale-sunset-cruise/', label: PACKAGES['sunset'].name },
+  { to: '/pontoon-boat-rental-fort-lauderdale/', label: PACKAGES['pontoon'].name },
 ];
 
 export default function Navigation() {

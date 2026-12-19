@@ -1,0 +1,41 @@
+{
+  "pricing": {
+    "minHours": 3,
+    "maxGuests": 18,
+    "hourlyRate": 225,
+    "extraGuestFee": 60,
+    "includedGuests": 14
+  },
+  "packages": {
+    "new-river": {
+      "name": "New River Historic Cruise",
+      "tagline": "Cruise through downtown Fort Lauderdale with a touch of local history",
+      "minHours": 3
+    },
+    "north-bound": {
+      "name": "Northbound Sandbar & Scenic Cruise",
+      "tagline": "Swim, float, and relax at a Fort Lauderdale sandbar",
+      "minHours": 3
+    },
+    "las-olas": {
+      "name": "Las Olas & Intracoastal Party Cruise",
+      "tagline": "Luxury views with a social, high-energy vibe",
+      "minHours": 3
+    },
+    "corporate": {
+      "name": "Corporate & Private Event Cruise",
+      "tagline": "A unique setting for team outings and client events",
+      "minHours": 3
+    },
+    "sunset": {
+      "name": "2-Hour Morning & Sunset Cruises",
+      "tagline": "Short, scenic, and easy to fit into your day",
+      "minHours": 2
+    },
+    "pontoon": {
+      "name": "Pontoon Boat Rental",
+      "tagline": "Rent the boat by the hour and make it your day",
+      "minHours": 3
+    }
+  }
+}

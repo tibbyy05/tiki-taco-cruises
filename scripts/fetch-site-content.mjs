@@ -1,0 +1,89 @@
+// Runs before the site build. Pulls the owner-edited prices and package names
+// (Admin → Packages & Prices) into src/data/siteContent.json so every page is
+// prerendered with them, and refreshes the pricing lines in public/llms.txt.
+//
+// Never fails the build: if Supabase is unreachable or the row looks wrong,
+// the committed siteContent.json (last known good) is used as-is.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const jsonPath = path.join(root, 'src/data/siteContent.json');
+const llmsPath = path.join(root, 'public/llms.txt');
+
+// Netlify provides these as env vars; locally they come from .env.
+function env(name) {
+  if (process.env[name]) return process.env[name];
+  const file = path.join(root, '.env');
+  if (!fs.existsSync(file)) return undefined;
+  const line = fs.readFileSync(file, 'utf8').split(/\r?\n/).find((l) => l.startsWith(`${name}=`));
+  return line?.slice(name.length + 1).trim();
+}
+
+const PACKAGE_KEYS = ['new-river', 'north-bound', 'las-olas', 'corporate', 'sunset', 'pontoon'];
+const isWhole = (n, min, max) => Number.isFinite(n) && n >= min && n <= max;
+
+function validate(row) {
+  const p = row?.pricing;
+  if (!p) return 'missing pricing';
+  if (!isWhole(p.hourlyRate, 1, 100000)) return 'bad hourlyRate';
+  if (!isWhole(p.minHours, 1, 24)) return 'bad minHours';
+  if (!isWhole(p.includedGuests, 1, 200)) return 'bad includedGuests';
+  if (!isWhole(p.maxGuests, p.includedGuests, 200)) return 'bad maxGuests';
+  if (!isWhole(p.extraGuestFee, 0, 100000)) return 'bad extraGuestFee';
+  for (const key of PACKAGE_KEYS) {
+    const pkg = row.packages?.[key];
+    if (!pkg?.name?.trim() || typeof pkg.tagline !== 'string' || !isWhole(pkg.minHours, 1, 24)) return `bad package ${key}`;
+  }
+  return null;
+}
+
+const money = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+
+function updateLlms({ pricing: p, packages }) {
+  if (!fs.existsSync(llmsPath)) return;
+  const s = packages.sunset.minHours;
+  const lines = {
+    rate: `- Cruises are ${money(p.hourlyRate)} per hour with a ${p.minHours}-hour minimum, so a ${p.minHours}-hour cruise is ${money(p.hourlyRate * p.minHours)}.`,
+    incl: `- ${p.includedGuests} guests are included in the base rate.`,
+    max: `- The vessel holds a maximum of ${p.maxGuests} guests; guests ${p.includedGuests + 1} through ${p.maxGuests} are ${money(p.extraGuestFee)} each.`,
+    sunset: `- The ${s}-hour morning and sunset cruises are the exception to the ${p.minHours}-hour minimum: ${money(p.hourlyRate)} per hour with a ${s}-hour minimum, so a ${s}-hour cruise is ${money(p.hourlyRate * s)}.`,
+  };
+  const text = fs.readFileSync(llmsPath, 'utf8')
+    .replace(/^- Cruises are \$.*$/m, lines.rate)
+    .replace(/^- \d+ guests are included in the base rate\.$/m, lines.incl)
+    .replace(/^- The vessel holds a maximum of .*$/m, lines.max)
+    .replace(/^- The \d+-hour morning and sunset cruises .*$/m, lines.sunset);
+  fs.writeFileSync(llmsPath, text);
+}
+
+async function main() {
+  const url = env('VITE_SUPABASE_URL');
+  const key = env('VITE_SUPABASE_ANON_KEY');
+  const clientId = env('VITE_CLIENT_ID');
+  if (!url || !key || !clientId) {
+    console.warn('[site-content] Supabase env missing — using committed siteContent.json');
+    return;
+  }
+
+  try {
+    const res = await fetch(`${url}/rest/v1/tiki_site_content?select=pricing,packages&client_id=eq.${clientId}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const [row] = await res.json();
+    const problem = validate(row);
+    if (problem) throw new Error(problem);
+
+    const content = { pricing: row.pricing, packages: Object.fromEntries(PACKAGE_KEYS.map((k) => [k, row.packages[k]])) };
+    fs.writeFileSync(jsonPath, `${JSON.stringify(content, null, 2)}\n`);
+    updateLlms(content);
+    console.log(`[site-content] ${money(content.pricing.hourlyRate)}/hr, ${content.pricing.minHours}h min — written to siteContent.json and llms.txt`);
+  } catch (error) {
+    console.warn(`[site-content] Could not load prices (${error.message}) — using committed siteContent.json`);
+  }
+}
+
+main();

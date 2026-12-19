@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import SEO from '../components/SEO';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import { PRICING, PACKAGES, money, numberWord, minimumPrice, firstExtraGuest } from '../lib/siteContent';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -20,7 +21,7 @@ const faqSchema = {
       ],
       "telephone": "+1-954-764-4344",
       "email": "tikitacocruises@gmail.com",
-      "priceRange": "$675-$1400",
+      "priceRange": `From ${money(minimumPrice(PRICING.minHours))}`,
       "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
       "address": {
         "@type": "PostalAddress",
@@ -118,7 +119,7 @@ const faqSchema = {
           "name": "What does a 4-hour cruise cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cruises are $225 per hour with a three-hour minimum, so a 3-hour cruise is $675. That covers 14 guests. The boat holds up to 18 — guests 15 through 18 are $60 each."
+            "text": `Cruises are ${money(PRICING.hourlyRate)} per hour with a ${numberWord(PRICING.minHours)}-hour minimum, so a ${PRICING.minHours}-hour cruise is ${money(minimumPrice(PRICING.minHours))}. That covers ${PRICING.includedGuests} guests. The boat holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each.`
           }
         },
         {
@@ -127,7 +128,7 @@ const faqSchema = {
           "name": "What does a 2-hour cruise cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The 2-hour morning and sunset cruises start at $225 per hour with a 2-hour minimum. All other private cruises have a 3-hour minimum."
+            "text": `The ${PACKAGES['sunset'].minHours}-hour morning and sunset cruises start at ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['sunset'].minHours}-hour minimum. All other private cruises have a ${PRICING.minHours}-hour minimum.`
           }
         },
         {
@@ -223,11 +224,11 @@ const faqs = [
   },
   {
     question: 'What does a 4-hour cruise cost?',
-    answer: 'Cruises are $225 per hour with a three-hour minimum, so a 3-hour cruise is $675. That covers 14 guests. The boat holds up to 18 — guests 15 through 18 are $60 each.',
+    answer: `Cruises are ${money(PRICING.hourlyRate)} per hour with a ${numberWord(PRICING.minHours)}-hour minimum, so a ${PRICING.minHours}-hour cruise is ${money(minimumPrice(PRICING.minHours))}. That covers ${PRICING.includedGuests} guests. The boat holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each.`,
   },
   {
     question: 'What does a 2-hour cruise cost?',
-    answer: 'The 2-hour morning and sunset cruises start at $225 per hour with a 2-hour minimum. All other private cruises have a 3-hour minimum.',
+    answer: `The ${PACKAGES['sunset'].minHours}-hour morning and sunset cruises start at ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['sunset'].minHours}-hour minimum. All other private cruises have a ${PRICING.minHours}-hour minimum.`,
   },
   {
     question: 'What are the start times?',
