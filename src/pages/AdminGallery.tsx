@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AdminNav from '../components/AdminNav';
-import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, GripVertical, Trash2 } from 'lucide-react';
+import ConfirmDialog from '../components/ConfirmDialog';
 import { supabase, CLIENT_ID } from '../lib/supabase';
 import { compressImage } from '../lib/compressImage';
 import { useAuth } from '../context/AuthContext';
@@ -20,12 +21,19 @@ export default function AdminGallery() {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
-  const [isOptimizing, setIsOptimizing] = useState(false);
-  const [optimizeStatus, setOptimizeStatus] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [highlightedIds, setHighlightedIds] = useState<Set<string>>(new Set());
   const [captionDrafts, setCaptionDrafts] = useState<Record<string, string>>({});
+  const [savedCaptionId, setSavedCaptionId] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<GalleryPhoto | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  // Drag-to-reorder: a card only becomes draggable while its grip handle is
+  // pressed, so typing in the caption box still selects text normally.
+  const [armedId, setArmedId] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [overId, setOverId] = useState<string | null>(null);
+  const [isSavingOrder, setIsSavingOrder] = useState(false);
 
   const maxDisplayOrder = useMemo(() => (
     photos.reduce((max, photo) => Math.max(max, photo.display_order), 0)
@@ -164,90 +172,23 @@ export default function AdminGallery() {
     }
   };
 
-  // One-time cleanup: photos uploaded before compression was added are
-  // full-size originals (up to ~6 MB). Re-encode each one in the browser,
-  // swap the DB row to the smaller copy, and delete the fat original.
-  const handleOptimizeExisting = async () => {
-    const targets = photos.filter((photo) => !/\.(mp4|mov|webm)$/i.test(photo.image_url));
-    if (!targets.length) return;
-    if (!window.confirm(`Compress ${targets.length} existing photos? This replaces each image file with a web-optimized copy.`)) return;
-
-    setIsOptimizing(true);
-    setErrorMessage('');
-    setSuccessMessage('');
-
-    let optimized = 0;
-    let skipped = 0;
-    let savedBytes = 0;
-    const failures: string[] = [];
-
-    for (let i = 0; i < targets.length; i++) {
-      const photo = targets[i];
-      setOptimizeStatus(`Compressing photo ${i + 1} of ${targets.length}…`);
-
-      try {
-        const oldPath = extractStoragePath(photo.image_url);
-        if (!oldPath) { skipped += 1; continue; }
-
-        const response = await fetch(photo.image_url);
-        if (!response.ok) throw new Error(`download failed (${response.status})`);
-        const blob = await response.blob();
-        const originalName = oldPath.split('/').pop() ?? 'photo.jpg';
-        const originalFile = new File([blob], originalName, { type: blob.type || 'image/jpeg' });
-
-        const compressed = await compressImage(originalFile);
-        // Not worth churning storage for marginal gains
-        if (compressed.size >= blob.size * 0.85) { skipped += 1; continue; }
-
-        const newPath = `${CLIENT_ID}/${Date.now()}_${compressed.name.replace(/\s+/g, '_')}`;
-        const { error: uploadError } = await supabase.storage
-          .from('gallery-photos')
-          .upload(newPath, compressed, { contentType: compressed.type, upsert: false });
-        if (uploadError) throw new Error(uploadError.message);
-
-        const { data: publicUrlData } = supabase.storage
-          .from('gallery-photos')
-          .getPublicUrl(newPath);
-
-        const { error: updateError } = await supabase
-          .from('gallery_photos')
-          .update({ image_url: publicUrlData.publicUrl })
-          .eq('id', photo.id);
-        if (updateError) {
-          // DB still points at the original; remove the orphaned new copy
-          await supabase.storage.from('gallery-photos').remove([newPath]);
-          throw new Error(updateError.message);
-        }
-
-        await supabase.storage.from('gallery-photos').remove([oldPath]);
-        optimized += 1;
-        savedBytes += blob.size - compressed.size;
-      } catch (error) {
-        failures.push(`${photo.image_url.split('/').pop()}: ${error instanceof Error ? error.message : 'failed'}`);
-      }
-    }
-
-    setOptimizeStatus('');
-    setIsOptimizing(false);
-    await refreshPhotos();
-
-    const savedMb = (savedBytes / 1048576).toFixed(1);
-    if (failures.length) {
-      setErrorMessage(`${failures.length} photo(s) failed to compress. ${failures[0]}`);
-    }
-    setSuccessMessage(`Compressed ${optimized} photo(s), saved ${savedMb} MB.${skipped ? ` ${skipped} already small enough.` : ''}`);
-  };
 
   const handleCaptionBlur = async (photo: GalleryPhoto) => {
     const newCaption = captionDrafts[photo.id]?.trim() ?? '';
     if ((photo.caption ?? '') === newCaption) return;
 
-    await supabase
+    const { error } = await supabase
       .from('gallery_photos')
       .update({ caption: newCaption.length ? newCaption : null })
       .eq('id', photo.id);
 
-    await refreshPhotos();
+    if (error) {
+      setErrorMessage('That caption didn’t save. Please try again.');
+      return;
+    }
+    setPhotos((prev) => prev.map((p) => (p.id === photo.id ? { ...p, caption: newCaption || null } : p)));
+    setSavedCaptionId(photo.id);
+    setTimeout(() => setSavedCaptionId((current) => (current === photo.id ? null : current)), 2500);
   };
 
   const extractStoragePath = (imageUrl: string) => {
@@ -256,36 +197,66 @@ export default function AdminGallery() {
     return index >= 0 ? imageUrl.slice(index + marker.length) : '';
   };
 
-  const handleDelete = async (photo: GalleryPhoto) => {
-    if (!window.confirm('Delete this photo?')) return;
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setIsDeleting(true);
 
-    const storagePath = extractStoragePath(photo.image_url);
+    const storagePath = extractStoragePath(pendingDelete.image_url);
     if (storagePath) {
       await supabase.storage.from('gallery-photos').remove([storagePath]);
     }
 
-    await supabase.from('gallery_photos').delete().eq('id', photo.id);
+    await supabase.from('gallery_photos').delete().eq('id', pendingDelete.id);
     await refreshPhotos();
+    setIsDeleting(false);
+    setPendingDelete(null);
   };
 
-  const handleMove = async (index: number, direction: 'up' | 'down') => {
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    if (targetIndex < 0 || targetIndex >= photos.length) return;
+  // Save a new order. The site shows the highest display_order first, so the
+  // first card gets the biggest number. Only rows whose number changed are written.
+  const saveOrder = async (next: GalleryPhoto[]) => {
+    const total = next.length;
+    const renumbered = next.map((photo, i) => ({ ...photo, display_order: total - i }));
+    const changed = renumbered.filter((photo) => {
+      const before = photos.find((p) => p.id === photo.id);
+      return before?.display_order !== photo.display_order;
+    });
+    setPhotos(renumbered);
+    if (!changed.length) return;
 
-    const current = photos[index];
-    const target = photos[targetIndex];
+    setIsSavingOrder(true);
+    setErrorMessage('');
+    const results = await Promise.all(
+      changed.map((photo) =>
+        supabase.from('gallery_photos').update({ display_order: photo.display_order }).eq('id', photo.id)
+      )
+    );
+    setIsSavingOrder(false);
 
-    await supabase
-      .from('gallery_photos')
-      .update({ display_order: target.display_order })
-      .eq('id', current.id);
+    if (results.some((r) => r.error)) {
+      setErrorMessage('The new order didn’t fully save. Please refresh the page and try again.');
+      await refreshPhotos();
+      return;
+    }
+    setSuccessMessage('New order saved. The website gallery now shows photos in this order.');
+    setTimeout(() => setSuccessMessage(''), 4000);
+  };
 
-    await supabase
-      .from('gallery_photos')
-      .update({ display_order: current.display_order })
-      .eq('id', target.id);
+  const moveTo = (fromIndex: number, toIndex: number) => {
+    if (toIndex < 0 || toIndex >= photos.length || fromIndex === toIndex) return;
+    const next = [...photos];
+    const [moved] = next.splice(fromIndex, 1);
+    next.splice(toIndex, 0, moved);
+    saveOrder(next);
+  };
 
-    await refreshPhotos();
+  const handleDrop = (targetId: string) => {
+    const from = photos.findIndex((p) => p.id === dragId);
+    const to = photos.findIndex((p) => p.id === targetId);
+    setDragId(null);
+    setOverId(null);
+    setArmedId(null);
+    if (from >= 0 && to >= 0) moveTo(from, to);
   };
 
   return (
@@ -298,24 +269,15 @@ export default function AdminGallery() {
       <div className="min-h-screen bg-sand px-4 py-6 sm:py-10 lg:pl-72 lg:pr-8">
         <div className="max-w-6xl mx-auto lg:mx-0 lg:max-w-[1400px]">
           <AdminNav
-            title="Gallery Manager"
+            title="Photo Gallery"
             actions={
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={handleOptimizeExisting}
-                  disabled={isUploading || isOptimizing || isLoading}
-                  className="border-2 border-navy/20 hover:border-teal text-navy px-5 py-2 rounded-full font-semibold transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {isOptimizing ? 'Compressing...' : 'Compress Existing'}
-                </button>
-                <button
-                  onClick={handleUploadClick}
-                  disabled={isUploading || isOptimizing}
-                  className="bg-coral hover:bg-coral/90 text-white px-5 py-2.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {isUploading ? 'Uploading...' : 'Upload Photos'}
-                </button>
-              </div>
+              <button
+                onClick={handleUploadClick}
+                disabled={isUploading}
+                className="bg-coral hover:bg-coral/90 text-white px-5 py-2.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
+              >
+                {isUploading ? 'Uploading...' : 'Add Photos or Videos'}
+              </button>
             }
           />
 
@@ -328,10 +290,13 @@ export default function AdminGallery() {
             className="hidden"
           />
 
-          {optimizeStatus && (
-            <div className="mb-6 rounded-lg border border-navy/20 bg-white text-navy px-4 py-3 text-sm">
-              {optimizeStatus}
-            </div>
+          {!isLoading && photos.length > 0 && (
+            <p className="mb-6 -mt-4 text-gray-700">
+              These {photos.length} photos and videos show on the website in this order.{' '}
+              <span className="hidden md:inline">Drag a card by its handle, or use the arrows, to move it.</span>
+              <span className="md:hidden">Use the arrows on a card to move it.</span>
+              {isSavingOrder && <span className="ml-2 text-teal font-semibold">Saving order…</span>}
+            </p>
           )}
 
           {errorMessage && (
@@ -348,18 +313,53 @@ export default function AdminGallery() {
 
           {isLoading ? (
             <div className="text-center text-navy py-16">Loading...</div>
+          ) : photos.length === 0 ? (
+            <div className="bg-white rounded-2xl shadow-lg border border-navy/10 p-10 text-center">
+              <h2 className="text-xl font-semibold text-navy mb-2">No photos yet</h2>
+              <p className="text-gray-700 mb-6">Add photos or videos from your boat trips to show them on the website.</p>
+              <button
+                onClick={handleUploadClick}
+                className="inline-flex bg-coral hover:bg-coral/90 text-white px-5 py-2.5 rounded-full font-semibold transition-all duration-300 hover:scale-105"
+              >
+                Add Photos or Videos
+              </button>
+            </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {photos.map((photo, index) => {
                 const isVideo = /\.(mp4|mov|webm)$/i.test(photo.image_url);
+                const isDropTarget = overId === photo.id && dragId !== photo.id;
                 return (
                 <div
                   key={photo.id}
                   id={`gallery-card-${photo.id}`}
-                  className={`bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 ${
-                    highlightedIds.has(photo.id)
-                      ? 'border-2 border-coral ring-4 ring-coral/30'
-                      : 'border border-navy/10'
+                  draggable={armedId === photo.id}
+                  onDragStart={(event) => {
+                    event.dataTransfer.effectAllowed = 'move';
+                    setDragId(photo.id);
+                  }}
+                  onDragEnd={() => {
+                    setDragId(null);
+                    setOverId(null);
+                    setArmedId(null);
+                  }}
+                  onDragOver={(event) => {
+                    if (!dragId) return;
+                    event.preventDefault();
+                    if (overId !== photo.id) setOverId(photo.id);
+                  }}
+                  onDrop={(event) => {
+                    event.preventDefault();
+                    handleDrop(photo.id);
+                  }}
+                  className={`bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-300 ${
+                    dragId === photo.id ? 'opacity-40' : ''
+                  } ${
+                    isDropTarget
+                      ? 'border-2 border-teal ring-4 ring-teal/30 scale-[1.02]'
+                      : highlightedIds.has(photo.id)
+                        ? 'border-2 border-coral ring-4 ring-coral/30'
+                        : 'border border-navy/10'
                   }`}
                 >
                   <div className="relative">
@@ -368,60 +368,94 @@ export default function AdminGallery() {
                         src={photo.image_url}
                         controls
                         muted
+                        preload="metadata"
                         style={{ width: '100%', height: '200px', objectFit: 'cover' }}
                       />
                     ) : (
                       <img
                         src={photo.image_url}
                         alt={photo.caption ?? 'Gallery photo'}
+                        loading="lazy"
+                        draggable={false}
                         className="w-full h-[200px] object-cover"
                       />
                     )}
+                    <span className="absolute top-3 left-3 bg-navy/80 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                      #{index + 1}{isVideo ? ' · Video' : ''}
+                    </span>
                     <button
-                      onClick={() => handleDelete(photo)}
+                      onClick={() => setPendingDelete(photo)}
                       className="absolute top-3 right-3 bg-white/90 hover:bg-coral text-navy hover:text-white rounded-full p-2 transition-colors"
                       aria-label="Delete photo"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
-                    <span className="absolute top-3 left-3 bg-white/90 text-navy text-xs font-semibold px-2 py-1 rounded-full">
-                      {isVideo ? 'Video' : 'Photo'}
-                    </span>
                   </div>
 
                   <div className="p-4 space-y-3">
-                    <input
-                      type="text"
-                      value={captionDrafts[photo.id] ?? ''}
-                      onChange={(event) => setCaptionDrafts((prev) => ({
-                        ...prev,
-                        [photo.id]: event.target.value
-                      }))}
-                      onBlur={() => handleCaptionBlur(photo)}
-                      placeholder="Click to add a caption"
-                      className="w-full text-sm text-gray-700 border border-navy/10 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal"
-                    />
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={captionDrafts[photo.id] ?? ''}
+                        onChange={(event) => setCaptionDrafts((prev) => ({
+                          ...prev,
+                          [photo.id]: event.target.value
+                        }))}
+                        onBlur={() => handleCaptionBlur(photo)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') (event.target as HTMLInputElement).blur();
+                        }}
+                        placeholder="Add a caption (optional)"
+                        aria-label="Caption"
+                        className="w-full text-sm text-gray-700 border border-navy/10 rounded-lg px-3 py-2 pr-20 focus:outline-none focus:ring-2 focus:ring-teal"
+                      />
+                      {savedCaptionId === photo.id && (
+                        <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-teal inline-flex items-center gap-1">
+                          <Check className="w-3.5 h-3.5" /> Saved
+                        </span>
+                      )}
+                    </div>
 
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onMouseDown={() => setArmedId(photo.id)}
+                        onMouseUp={() => setArmedId(null)}
+                        className="hidden md:inline-flex items-center gap-1.5 text-sm text-navy/70 hover:text-navy cursor-grab active:cursor-grabbing px-2 py-1.5 -ml-2 rounded-lg hover:bg-sand"
+                        aria-label="Drag to reorder"
+                      >
+                        <GripVertical className="w-5 h-5" />
+                        Drag to move
+                      </button>
+                      <div className="flex items-center gap-2 md:ml-auto">
                         <button
-                          onClick={() => handleMove(index, 'up')}
-                          disabled={index === 0}
+                          onClick={() => moveTo(index, index - 1)}
+                          disabled={index === 0 || isSavingOrder}
                           className="p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                          aria-label="Move up"
+                          aria-label="Move earlier"
+                          title="Move earlier"
                         >
-                          <ChevronUp className="w-4 h-4" />
+                          <ChevronLeft className="w-4 h-4" />
                         </button>
                         <button
-                          onClick={() => handleMove(index, 'down')}
-                          disabled={index === photos.length - 1}
+                          onClick={() => moveTo(index, index + 1)}
+                          disabled={index === photos.length - 1 || isSavingOrder}
                           className="p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-                          aria-label="Move down"
+                          aria-label="Move later"
+                          title="Move later"
                         >
-                          <ChevronDown className="w-4 h-4" />
+                          <ChevronRight className="w-4 h-4" />
                         </button>
+                        {index !== 0 && (
+                          <button
+                            onClick={() => moveTo(index, 0)}
+                            disabled={isSavingOrder}
+                            className="px-3 py-2 rounded-lg border border-navy/10 text-navy text-xs font-semibold hover:border-coral hover:text-coral transition-colors disabled:opacity-40"
+                          >
+                            Move to first
+                          </button>
+                        )}
                       </div>
-                      <span className="text-xs text-gray-500">Order {photo.display_order}</span>
                     </div>
                   </div>
                 </div>
@@ -431,6 +465,17 @@ export default function AdminGallery() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        title="Delete this photo?"
+        message="It will be removed from the website gallery. This can’t be undone."
+        confirmLabel="Delete"
+        danger
+        busy={isDeleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </>
   );
 }

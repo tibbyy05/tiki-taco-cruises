@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowLeft, BarChart3, FileText, Image as ImageIcon, LogOut, Menu, UserCircle, X } from 'lucide-react';
+import { ArrowLeft, BarChart3, FileText, Home, Image as ImageIcon, LogOut, Menu, UserCircle, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface AdminNavProps {
@@ -9,8 +9,9 @@ interface AdminNavProps {
 }
 
 const NAV_ITEMS = [
-  { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
-  { to: '/admin/gallery', label: 'Gallery', icon: ImageIcon },
+  { to: '/admin/home', label: 'Home', icon: Home },
+  { to: '/admin/analytics', label: 'Stats', icon: BarChart3 },
+  { to: '/admin/gallery', label: 'Photos', icon: ImageIcon },
   { to: '/admin/blog', label: 'Blog', icon: FileText },
   { to: '/admin/account', label: 'Account', icon: UserCircle },
 ];
@@ -57,7 +58,7 @@ export default function AdminNav({ title, actions }: AdminNavProps) {
     <>
       {/* Desktop sidebar */}
       <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 bg-navy flex-col p-4 z-40">
-        <Link to="/admin/analytics" className="flex items-center justify-center px-2 pt-2 pb-6">
+        <Link to="/admin/home" className="flex items-center justify-center px-2 pt-2 pb-6">
           <img src="/tiki-logo-white.png" alt="Tiki Taco Cruises" className="h-[70px] w-auto" />
         </Link>
         {menu}
@@ -66,7 +67,7 @@ export default function AdminNav({ title, actions }: AdminNavProps) {
       {/* Mobile top bar with collapsible menu */}
       <div className="lg:hidden mb-6 rounded-2xl bg-navy p-3">
         <div className="flex items-center justify-between">
-          <Link to="/admin/analytics" className="px-1">
+          <Link to="/admin/home" className="px-1">
             <img src="/tiki-logo-white.png" alt="Tiki Taco Cruises" className="h-10 w-auto" />
           </Link>
           <button

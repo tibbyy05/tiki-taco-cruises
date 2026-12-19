@@ -560,7 +560,7 @@ function SearchRankings({ range }: { range: string }) {
 
   if (state === 'loading') return card(<>{header}<p className="text-sm text-gray-500 mt-4">Loading search rankings…</p></>);
   if (state === 'error')
-    return card(<>{header}<p className="text-sm text-coral mt-4">Couldn’t load ranking data — try refreshing.</p></>);
+    return card(<>{header}<p className="text-sm text-gray-600 mt-4">Google rankings aren’t available right now. They’ll show here again once Google reconnects.</p></>);
   if (state === 'not-configured')
     return card(
       <>
@@ -730,6 +730,8 @@ export default function AdminAnalytics() {
   const [state, setState] = useState<LoadState>('loading');
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [dataSource, setDataSource] = useState<'ga' | 'self'>('ga');
+  // True when Google Analytics errored and we fell back to the site's own counts.
+  const [gaUnavailable, setGaUnavailable] = useState(false);
   const [selfCalls, setSelfCalls] = useState<SelfHostedSummary | null>(null);
   const [sessionLog, setSessionLog] = useState<SessionRow[] | null>(null);
   const [detailFilter, setDetailFilter] = useState<'all' | 'paid' | 'other' | 'hilton'>('all');
@@ -777,6 +779,7 @@ export default function AdminAnalytics() {
       setSessionLog(null);
     }
 
+    let gaFailed = false;
     try {
       let res = await fetch(`/.netlify/functions/analytics?range=${range}`, {
         headers: { Authorization: `Bearer ${session.access_token}` },
@@ -794,14 +797,12 @@ export default function AdminAnalytics() {
         const body = (await res.json()) as AnalyticsData;
         setData(body);
         setDataSource('ga');
+        setGaUnavailable(false);
         setSelfCalls(await selfPromise);
         setState('ready');
         return;
       }
-      if (res.status !== 501) {
-        setState('error');
-        return;
-      }
+      if (res.status !== 501) gaFailed = true;
     } catch {
       // Local dev has no Netlify functions — fall through to self-hosted.
     }
@@ -809,9 +810,10 @@ export default function AdminAnalytics() {
     // Fallback: self-hosted only, with a doubled window for deltas.
     const current = await selfPromise;
     if (!current) {
-      setState('not-configured');
+      setState(gaFailed ? 'error' : 'not-configured');
       return;
     }
+    setGaUnavailable(gaFailed);
     const doubled = await fetchSelfSummary(rpcDays * 2);
     const shaped = fromSelfHosted(current, range);
     if (doubled) {
@@ -978,7 +980,7 @@ export default function AdminAnalytics() {
       <div className="min-h-screen bg-sand px-4 py-6 sm:py-10 lg:pl-72 lg:pr-8">
         <div className="max-w-6xl mx-auto lg:mx-0 lg:max-w-[1400px]">
           <AdminNav
-            title="Analytics"
+            title="Website Stats"
             actions={
               <label className="flex items-center gap-3">
                 <span className="text-base font-semibold text-navy whitespace-nowrap">
@@ -1005,8 +1007,8 @@ export default function AdminAnalytics() {
 
           {state === 'error' && (
             <div className="rounded-lg border border-coral/30 bg-coral/10 text-coral px-4 py-3">
-              Couldn’t load analytics data. Try refreshing — if it keeps failing, check the
-              Netlify function logs.
+              Couldn’t load your website stats right now. Please refresh the page in a minute.
+              If it keeps happening, let Ai-genda know.
             </div>
           )}
 
@@ -1024,6 +1026,13 @@ export default function AdminAnalytics() {
 
           {state === 'ready' && data && (
             <div className="space-y-6">
+              {gaUnavailable && (
+                <div className="rounded-lg border border-navy/15 bg-white text-gray-700 px-4 py-3 text-sm">
+                  Google Analytics isn’t responding right now, so this page is showing the website’s own
+                  visitor and call counts. Some details (time on site, locations) will come back once
+                  Google reconnects.
+                </div>
+              )}
               {/* Stat cards with period-over-period deltas */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-4">
                 <StatCard icon={Users} label="Visitors" value={data.totals.users.toLocaleString()} note="different people who came to the site">

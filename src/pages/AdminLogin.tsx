@@ -14,7 +14,7 @@ export default function AdminLogin() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (user && isAdminEmail(user.email)) {
-    return <Navigate to="/admin/analytics" replace />;
+    return <Navigate to="/admin/home" replace />;
   }
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {

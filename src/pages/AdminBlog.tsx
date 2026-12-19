@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AdminNav from '../components/AdminNav';
-import { Pencil, Trash2 } from 'lucide-react';
+import { ExternalLink, Pencil, Trash2 } from 'lucide-react';
+import ConfirmDialog from '../components/ConfirmDialog';
 import { supabase, CLIENT_ID } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 
@@ -25,6 +26,8 @@ export default function AdminBlog() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
+  const [pendingDelete, setPendingDelete] = useState<BlogPost | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const flash = (msg: string) => {
     setStatusMessage(msg);
@@ -66,8 +69,10 @@ export default function AdminBlog() {
     return <Navigate to="/admin" replace />;
   }
 
-  const handleDelete = async (post: BlogPost) => {
-    if (!window.confirm(`Delete "${post.title}"?`)) return;
+  const confirmDelete = async () => {
+    const post = pendingDelete;
+    if (!post) return;
+    setIsDeleting(true);
 
     if (post.featured_image_url) {
       const marker = '/object/public/tiki-blog-images/';
@@ -79,6 +84,8 @@ export default function AdminBlog() {
     }
 
     const { error } = await supabase.from('tiki_blog_posts').delete().eq('id', post.id);
+    setIsDeleting(false);
+    setPendingDelete(null);
     if (error) {
       setErrorMessage('Unable to delete post.');
       return;
@@ -88,7 +95,7 @@ export default function AdminBlog() {
 
     const hook = import.meta.env.VITE_NETLIFY_BUILD_HOOK;
     if (hook) fetch(hook, { method: 'POST' }).catch(() => {});
-    flash('Deleted. Site will update in ~2 min.');
+    flash('Deleted. It will disappear from the website in about 2 minutes.');
   };
 
   const formatDate = (iso: string) =>
@@ -108,7 +115,7 @@ export default function AdminBlog() {
       <div className="min-h-screen bg-sand px-4 py-6 sm:py-10 lg:pl-72 lg:pr-8">
         <div className="max-w-6xl mx-auto lg:mx-0 lg:max-w-[1400px]">
           <AdminNav
-            title="Blog Manager"
+            title="Blog Posts"
             actions={
               <button
                 onClick={() => navigate('/admin/blog/new')}
@@ -166,13 +173,16 @@ export default function AdminBlog() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <h2 className="text-lg font-bold text-navy truncate">{post.title}</h2>
-                      {!post.published && (
+                      {post.published ? (
+                        <span className="text-xs font-semibold uppercase tracking-wide bg-teal/15 text-teal px-2 py-0.5 rounded">
+                          Live
+                        </span>
+                      ) : (
                         <span className="text-xs font-semibold uppercase tracking-wide bg-navy/10 text-navy px-2 py-0.5 rounded">
-                          Draft
+                          Draft · not on website
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-gray-500 font-mono truncate mt-0.5">/blog/{post.slug}</p>
                     {post.excerpt && (
                       <p className="text-sm text-gray-700 line-clamp-2 mt-1">{post.excerpt}</p>
                     )}
@@ -185,15 +195,26 @@ export default function AdminBlog() {
                   </div>
 
                   <div className="flex items-center gap-2 sm:flex-shrink-0">
+                    {post.published && (
+                      <a
+                        href={`/blog/${post.slug}/`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-navy/10 text-navy text-sm font-semibold hover:border-coral hover:text-coral transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        View
+                      </a>
+                    )}
                     <Link
                       to={`/admin/blog/${post.id}/edit`}
-                      className="p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors"
-                      aria-label="Edit post"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-navy/10 text-navy text-sm font-semibold hover:border-coral hover:text-coral transition-colors"
                     >
                       <Pencil className="w-4 h-4" />
+                      Edit
                     </Link>
                     <button
-                      onClick={() => handleDelete(post)}
+                      onClick={() => setPendingDelete(post)}
                       className="p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors"
                       aria-label="Delete post"
                     >
@@ -206,6 +227,17 @@ export default function AdminBlog() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        title="Delete this post?"
+        message={pendingDelete ? `“${pendingDelete.title}” will be removed from the website. This can’t be undone.` : undefined}
+        confirmLabel="Delete"
+        danger
+        busy={isDeleting}
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </>
   );
 }

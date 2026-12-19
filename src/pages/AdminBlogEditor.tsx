@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AdminNav from '../components/AdminNav';
-import { Lightbulb, Sparkles, X } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import { Eye, Lightbulb, Pencil, Sparkles, X } from 'lucide-react';
+import ConfirmDialog from '../components/ConfirmDialog';
+import { BLOG_PROSE_CSS } from '../lib/blogProseStyles';
 import { supabase, CLIENT_ID } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 
@@ -49,7 +52,10 @@ export default function AdminBlogEditor() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [excerpt, setExcerpt] = useState('');
-  const [published, setPublished] = useState(true);
+  // New posts start as drafts so nothing goes live by accident.
+  const [published, setPublished] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [pendingIdea, setPendingIdea] = useState<{ title: string; description: string } | null>(null);
   const [featuredImageUrl, setFeaturedImageUrl] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(isEditing);
   const [isSaving, setIsSaving] = useState(false);
@@ -163,9 +169,14 @@ export default function AdminBlogEditor() {
   const handleUseIdea = (idea: { title: string; description: string }) => {
     const hasContent = title.trim() !== '' || description.trim() !== '';
     if (hasContent) {
-      const ok = window.confirm('This replaces the current title and description. Continue?');
-      if (!ok) return;
+      setPendingIdea(idea);
+      return;
     }
+    applyIdea(idea);
+  };
+
+  const applyIdea = (idea: { title: string; description: string }) => {
+    setPendingIdea(null);
     setTitle(idea.title);
     setDescription(idea.description);
     setIdeas([]);
@@ -204,7 +215,7 @@ export default function AdminBlogEditor() {
     setTitle(data.title);
     setDescription(data.content);
     setExcerpt(data.excerpt ?? '');
-    setAiNotice('Improved by AI. Review and save when ready.');
+    setAiNotice('Done! Click "Preview" to read it the way visitors will see it, then save.');
   };
 
   const handleSave = async () => {
@@ -213,7 +224,7 @@ export default function AdminBlogEditor() {
       return;
     }
     if (!description.trim()) {
-      setErrorMessage('Description is required.');
+      setErrorMessage('Write a sentence or two about the post first.');
       return;
     }
 
@@ -258,7 +269,11 @@ export default function AdminBlogEditor() {
     if (hook) fetch(hook, { method: 'POST' }).catch(() => {});
 
     navigate('/admin/blog', {
-      state: { flash: 'Saved. Site will update in ~2 min.' }
+      state: {
+        flash: published
+          ? 'Saved. It will show on the website in about 2 minutes.'
+          : 'Saved as a draft. It is not on the website yet.'
+      }
     });
   };
 
@@ -353,9 +368,40 @@ export default function AdminBlogEditor() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-navy mb-2" htmlFor="post-description">
-                  Description
-                </label>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-sm font-semibold text-navy" htmlFor="post-description">
+                    Post
+                  </label>
+                  <div className="inline-flex rounded-full border border-navy/15 p-0.5 text-sm">
+                    <button
+                      type="button"
+                      onClick={() => setShowPreview(false)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold transition-colors ${!showPreview ? 'bg-navy text-white' : 'text-navy hover:text-coral'}`}
+                    >
+                      <Pencil className="w-3.5 h-3.5" /> Write
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowPreview(true)}
+                      disabled={!description.trim()}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold transition-colors disabled:opacity-40 ${showPreview ? 'bg-navy text-white' : 'text-navy hover:text-coral'}`}
+                    >
+                      <Eye className="w-3.5 h-3.5" /> Preview
+                    </button>
+                  </div>
+                </div>
+                {showPreview ? (
+                  <div className="rounded-lg border border-navy/20 bg-sand/40 p-4 sm:p-8 max-h-[70vh] overflow-y-auto">
+                    <h1 className="text-2xl sm:text-4xl font-bold text-navy mb-6 leading-tight">{title || 'Untitled post'}</h1>
+                    {featuredImageUrl && (
+                      <img src={featuredImageUrl} alt="" className="w-full aspect-[16/9] object-cover rounded-xl mb-6" />
+                    )}
+                    <div className="blog-prose bg-white rounded-xl border border-navy/10 p-5 sm:p-8">
+                      <ReactMarkdown>{description}</ReactMarkdown>
+                    </div>
+                    <style>{BLOG_PROSE_CSS}</style>
+                  </div>
+                ) : (
                 <textarea
                   id="post-description"
                   value={description}
@@ -364,8 +410,9 @@ export default function AdminBlogEditor() {
                   rows={12}
                   className="w-full rounded-lg border border-navy/20 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-teal resize-y"
                 />
+                )}
                 <p className="text-xs text-gray-500 mt-1">
-                  Don't worry about formatting or SEO — AI handles all of that.
+                  Don't worry about formatting or getting found on Google — the AI handles that.
                 </p>
               </div>
 
@@ -401,7 +448,7 @@ export default function AdminBlogEditor() {
 
               <div className="border-t border-navy/10 pt-6">
                 <label className="block text-sm font-semibold text-navy mb-2">
-                  Featured Image
+                  Cover Photo
                 </label>
                 {featuredImageUrl ? (
                   <div className="relative inline-block">
@@ -426,7 +473,7 @@ export default function AdminBlogEditor() {
                     disabled={isUploading}
                     className="border-2 border-dashed border-navy/20 hover:border-coral text-navy rounded-lg px-6 py-8 w-full text-center transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {isUploading ? 'Uploading...' : 'Click to upload featured image'}
+                    {isUploading ? 'Uploading...' : 'Click to add a cover photo'}
                   </button>
                 )}
                 <input
@@ -438,19 +485,27 @@ export default function AdminBlogEditor() {
                 />
               </div>
 
-              <div className="border-t border-navy/10 pt-5 flex items-center">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={published}
-                    onChange={(event) => setPublished(event.target.checked)}
-                    className="w-4 h-4 rounded border-navy/30 text-coral focus:ring-teal"
-                  />
-                  <span className="text-sm font-semibold text-navy">Published</span>
-                  <span className="text-xs text-gray-500">
-                    (visible on /blog after next deploy)
-                  </span>
-                </label>
+              <div className="border-t border-navy/10 pt-5">
+                <p className="text-sm font-semibold text-navy mb-2">Show on website?</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+                  {[
+                    { value: false, label: 'Keep as draft', hint: 'Only admins can see it, here' },
+                    { value: true, label: 'Publish', hint: 'Goes live about 2 minutes after saving' },
+                  ].map((option) => (
+                    <button
+                      key={option.label}
+                      type="button"
+                      onClick={() => setPublished(option.value)}
+                      aria-pressed={published === option.value}
+                      className={`text-left rounded-xl border-2 px-4 py-3 transition-colors ${
+                        published === option.value ? 'border-coral bg-coral/5' : 'border-navy/10 hover:border-navy/30'
+                      }`}
+                    >
+                      <span className="block font-semibold text-navy">{option.label}</span>
+                      <span className="block text-xs text-gray-600">{option.hint}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="flex flex-wrap gap-3">
@@ -460,7 +515,7 @@ export default function AdminBlogEditor() {
                   disabled={isSaving || isUploading || isImproving}
                   className="bg-coral hover:bg-coral/90 text-white px-6 py-2.5 rounded-full font-semibold transition-all duration-300 hover:scale-105 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  {isSaving ? 'Saving...' : isEditing ? 'Save Changes' : 'Create Post'}
+                  {isSaving ? 'Saving...' : published ? 'Save & Publish' : 'Save Draft'}
                 </button>
                 <button
                   type="button"
@@ -475,6 +530,15 @@ export default function AdminBlogEditor() {
           )}
         </div>
       </div>
+
+      <ConfirmDialog
+        open={!!pendingIdea}
+        title="Replace what you've written?"
+        message="Using this idea swaps out the current title and post text."
+        confirmLabel="Use this idea"
+        onConfirm={() => pendingIdea && applyIdea(pendingIdea)}
+        onCancel={() => setPendingIdea(null)}
+      />
     </>
   );
 }
