@@ -60,12 +60,12 @@ async function fetchWeek(): Promise<{ current: Totals; previous: Totals } | null
 }
 
 function Change({ now, before }: { now: number; before: number }) {
-  if (before === 0) return <span className="text-sm text-gray-500">this week</span>;
+  if (before === 0) return <span className="text-xs sm:text-sm text-gray-500">this week</span>;
   const diff = now - before;
-  if (diff === 0) return <span className="text-sm text-gray-500">same as last week</span>;
+  if (diff === 0) return <span className="text-xs sm:text-sm text-gray-500">same as last week</span>;
   return (
-    <span className={`text-sm font-semibold ${diff > 0 ? 'text-teal' : 'text-coral'}`}>
-      {diff > 0 ? '▲' : '▼'} {Math.abs(diff).toLocaleString()} vs last week
+    <span className={`text-xs sm:text-sm font-semibold ${diff > 0 ? 'text-teal' : 'text-coral'}`}>
+      {diff > 0 ? '▲' : '▼'} {Math.abs(diff).toLocaleString()}<span className="hidden sm:inline"> vs last week</span>
     </span>
   );
 }
@@ -130,19 +130,19 @@ export default function AdminHome() {
 
           <section className="mb-8">
             <h2 className="text-lg font-bold text-navy mb-3">Your website this week</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4">
               {stats.map(({ icon: Icon, label, key, note }) => (
-                <div key={key} className="bg-white rounded-2xl shadow-lg border border-navy/10 p-5 sm:p-6">
-                  <div className="flex items-center gap-2 text-navy/70 mb-2">
+                <div key={key} className="bg-white rounded-2xl shadow-lg border border-navy/10 p-3 sm:p-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-navy/70 mb-1 sm:mb-2">
                     <Icon className="w-5 h-5 text-coral" />
-                    <span className="font-semibold">{label}</span>
+                    <span className="font-semibold text-xs sm:text-base leading-tight">{label}</span>
                   </div>
-                  <div className="text-4xl font-bold text-navy mb-1">
+                  <div className="text-2xl sm:text-4xl font-bold text-navy mb-1">
                     {week === undefined ? '…' : week ? week.current[key].toLocaleString() : '—'}
                   </div>
                   <div className="flex flex-col">
                     {week && <Change now={week.current[key]} before={week.previous[key]} />}
-                    <span className="text-xs text-gray-500 mt-0.5">{note}</span>
+                    <span className="hidden sm:block text-xs text-gray-500 mt-0.5">{note}</span>
                   </div>
                 </div>
               ))}
@@ -175,7 +175,7 @@ export default function AdminHome() {
             <section className="lg:col-span-2 bg-white rounded-2xl shadow-lg border border-navy/10 p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-navy">Latest blog posts</h2>
-                <Link to="/admin/blog" className="text-sm font-semibold text-teal hover:text-coral">
+                <Link to="/admin/blog" className="text-sm font-semibold text-teal hover:text-coral px-2 py-3 -my-3 -mr-2">
                   See all
                 </Link>
               </div>
@@ -184,8 +184,8 @@ export default function AdminHome() {
               ) : (
                 <ul className="divide-y divide-navy/10">
                   {posts.map((post) => (
-                    <li key={post.id} className="py-3 flex items-center justify-between gap-3">
-                      <Link to={`/admin/blog/${post.id}/edit`} className="font-semibold text-navy hover:text-coral truncate">
+                    <li key={post.id} className="flex items-center justify-between gap-3">
+                      <Link to={`/admin/blog/${post.id}/edit`} className="font-semibold text-navy hover:text-coral truncate py-3.5 flex-1">
                         {post.title}
                       </Link>
                       <span

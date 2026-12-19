@@ -172,7 +172,7 @@ export default function AdminBlog() {
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h2 className="text-lg font-bold text-navy truncate">{post.title}</h2>
+                      <h2 className="text-lg font-bold text-navy sm:truncate">{post.title}</h2>
                       {post.published ? (
                         <span className="text-xs font-semibold uppercase tracking-wide bg-teal/15 text-teal px-2 py-0.5 rounded">
                           Live

@@ -312,7 +312,8 @@ function TrendChart({
   const gridLines = [0.25, 0.5, 0.75, 1];
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" role="img" aria-label="Visitors over time">
+    <div className={large ? "" : "overflow-x-auto -mx-1 px-1"}>
+    <svg viewBox={`0 0 ${w} ${h}`} className={`w-full h-auto ${large ? "" : "min-w-[600px] sm:min-w-0"}`} role="img" aria-label="Visitors over time">
       {/* Y-axis gridlines + labels */}
       {gridLines.map((f) => {
         const y = pad.top + plotH * (1 - f);
@@ -396,6 +397,7 @@ function TrendChart({
         </>
       )}
     </svg>
+    </div>
   );
 }
 
@@ -423,7 +425,8 @@ function BusyHoursChart({ hours }: { hours: Array<{ hour: number; users: number 
   };
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto" role="img" aria-label="Visitors by hour of day">
+    <div className="overflow-x-auto -mx-1 px-1">
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-auto min-w-[600px] sm:min-w-0" role="img" aria-label="Visitors by hour of day">
       {gridLines.map((f) => {
         const y = pad.top + plotH * (1 - f);
         return (
@@ -465,6 +468,7 @@ function BusyHoursChart({ hours }: { hours: Array<{ hour: number; users: number 
         );
       })}
     </svg>
+    </div>
   );
 }
 
@@ -726,7 +730,7 @@ function SearchRankings({ range }: { range: string }) {
 
 export default function AdminAnalytics() {
   const { user, session } = useAuth();
-  const [range, setRange] = useState('all');
+  const [range, setRange] = useState('30');
   const [state, setState] = useState<LoadState>('loading');
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [dataSource, setDataSource] = useState<'ga' | 'self'>('ga');

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AdminNav from '../components/AdminNav';
-import { Check, ChevronLeft, ChevronRight, GripVertical, Trash2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, GripVertical, Trash2 } from 'lucide-react';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { supabase, CLIENT_ID } from '../lib/supabase';
 import { compressImage } from '../lib/compressImage';
@@ -431,26 +431,26 @@ export default function AdminGallery() {
                         <button
                           onClick={() => moveTo(index, index - 1)}
                           disabled={index === 0 || isSavingOrder}
-                          className="p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="p-3 sm:p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                           aria-label="Move earlier"
                           title="Move earlier"
                         >
-                          <ChevronLeft className="w-4 h-4" />
+                          <ChevronUp className="w-4 h-4 sm:hidden" /><ChevronLeft className="w-4 h-4 hidden sm:block" />
                         </button>
                         <button
                           onClick={() => moveTo(index, index + 1)}
                           disabled={index === photos.length - 1 || isSavingOrder}
-                          className="p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="p-3 sm:p-2 rounded-lg border border-navy/10 text-navy hover:border-coral hover:text-coral transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                           aria-label="Move later"
                           title="Move later"
                         >
-                          <ChevronRight className="w-4 h-4" />
+                          <ChevronDown className="w-4 h-4 sm:hidden" /><ChevronRight className="w-4 h-4 hidden sm:block" />
                         </button>
                         {index !== 0 && (
                           <button
                             onClick={() => moveTo(index, 0)}
                             disabled={isSavingOrder}
-                            className="px-3 py-2 rounded-lg border border-navy/10 text-navy text-xs font-semibold hover:border-coral hover:text-coral transition-colors disabled:opacity-40"
+                            className="px-3 py-3 sm:py-2 rounded-lg border border-navy/10 text-navy text-xs font-semibold hover:border-coral hover:text-coral transition-colors disabled:opacity-40"
                           >
                             Move to first
                           </button>

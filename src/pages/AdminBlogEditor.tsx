@@ -376,7 +376,7 @@ export default function AdminBlogEditor() {
                     <button
                       type="button"
                       onClick={() => setShowPreview(false)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold transition-colors ${!showPreview ? 'bg-navy text-white' : 'text-navy hover:text-coral'}`}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold transition-colors ${!showPreview ? 'bg-navy text-white' : 'text-navy hover:text-coral'}`}
                     >
                       <Pencil className="w-3.5 h-3.5" /> Write
                     </button>
@@ -384,7 +384,7 @@ export default function AdminBlogEditor() {
                       type="button"
                       onClick={() => setShowPreview(true)}
                       disabled={!description.trim()}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-semibold transition-colors disabled:opacity-40 ${showPreview ? 'bg-navy text-white' : 'text-navy hover:text-coral'}`}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-semibold transition-colors disabled:opacity-40 ${showPreview ? 'bg-navy text-white' : 'text-navy hover:text-coral'}`}
                     >
                       <Eye className="w-3.5 h-3.5" /> Preview
                     </button>

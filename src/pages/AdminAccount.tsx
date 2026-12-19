@@ -12,7 +12,7 @@ function PasswordReveal({ shown, onToggle }: { shown: boolean; onToggle: () => v
       type="button"
       onClick={onToggle}
       aria-label={shown ? 'Hide password' : 'Show password'}
-      className="absolute right-3 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy p-1"
+      className="absolute right-1 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy p-2.5"
     >
       {shown ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
     </button>
