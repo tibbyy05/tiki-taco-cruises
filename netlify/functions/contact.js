@@ -16,11 +16,11 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8888',
 ];
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'Tikitacocruises@gmail.com';
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'jeffrobert78@gmail.com'; // owner since Dec 2026
 
 // Sender must be a SendGrid-verified identity. We do not control DNS for
 // tikitacocruises.com, so we send from the already-verified ai-genda.com and
-// set replyTo to the customer. This only ever mails Taco's own inbox, so the
+// set replyTo to the customer. This only ever mails the owner's own inbox, so the
 // sending domain does not affect customer-facing deliverability. If the Tiki
 // domain is verified later, set CONTACT_FROM_EMAIL — no code change needed.
 const FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || 'noreply@ai-genda.com';
