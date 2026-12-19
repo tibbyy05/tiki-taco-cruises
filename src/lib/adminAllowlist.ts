@@ -5,7 +5,7 @@
 //
 // Keep in sync with ADMIN_EMAILS in netlify/functions/analytics.js.
 export const ADMIN_EMAILS = [
-  'tikitacocruises@gmail.com', // Luiz Perez (owner)
+  'jeffrobert78@gmail.com', // Jeff (owner since Dec 2026)
   'contact.aigenda@gmail.com', // Ai-genda
 ];
 

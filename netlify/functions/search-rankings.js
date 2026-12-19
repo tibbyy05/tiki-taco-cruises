@@ -18,7 +18,7 @@ const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY;
 
 // Keep in sync with src/lib/adminAllowlist.ts — the Supabase auth pool is
 // shared with other sites, so a valid login alone is not admin access.
-const ADMIN_EMAILS = ['tikitacocruises@gmail.com', 'contact.aigenda@gmail.com'];
+const ADMIN_EMAILS = ['jeffrobert78@gmail.com', 'contact.aigenda@gmail.com'];
 
 const b64url = (input) =>
   Buffer.from(input).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
