@@ -973,7 +973,7 @@ export default function AdminAnalytics() {
   return (
     <>
       <SEO
-        title="Analytics | Tiki Taco Cruises"
+        title="Website Stats | Tiki Taco Cruises Admin"
         description="Traffic analytics for Tiki Taco Cruises."
         noindex={true}
       />

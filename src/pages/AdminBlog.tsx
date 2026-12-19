@@ -108,7 +108,7 @@ export default function AdminBlog() {
   return (
     <>
       <SEO
-        title="Blog Manager | Tiki Taco Cruises"
+        title="Blog Posts | Tiki Taco Cruises Admin"
         description="Blog management for Tiki Taco Cruises."
         noindex={true}
       />

@@ -489,7 +489,7 @@ export default function AdminBlogEditor() {
                 <p className="text-sm font-semibold text-navy mb-2">Show on website?</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
                   {[
-                    { value: false, label: 'Keep as draft', hint: 'Only admins can see it, here' },
+                    { value: false, label: 'Keep as draft', hint: 'Saved here, not on the website yet' },
                     { value: true, label: 'Publish', hint: 'Goes live about 2 minutes after saving' },
                   ].map((option) => (
                     <button

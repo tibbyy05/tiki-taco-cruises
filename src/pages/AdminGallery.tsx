@@ -262,7 +262,7 @@ export default function AdminGallery() {
   return (
     <>
       <SEO
-        title="Gallery Manager | Tiki Taco Cruises"
+        title="Photos | Tiki Taco Cruises Admin"
         description="Gallery management for Tiki Taco Cruises."
         noindex={true}
       />
