@@ -13,6 +13,8 @@ import {
 import SEO from '../components/SEO';
 import AdminNav from '../components/AdminNav';
 import { supabase, CLIENT_ID } from '../lib/supabase';
+import { useAuth } from '../context/AuthContext';
+import { adminFirstName } from '../lib/adminAllowlist';
 
 interface Totals {
   visitors: number;
@@ -68,6 +70,8 @@ function Change({ now, before }: { now: number; before: number }) {
 }
 
 export default function AdminHome() {
+  const { user } = useAuth();
+  const firstName = adminFirstName(user?.email);
   const [week, setWeek] = useState<{ current: Totals; previous: Totals } | null | undefined>(undefined);
   const [posts, setPosts] = useState<RecentPost[]>([]);
   const [photoCount, setPhotoCount] = useState<number | null>(null);
@@ -108,7 +112,7 @@ export default function AdminHome() {
       <div className="min-h-screen bg-sand px-4 py-6 sm:py-10 lg:pl-72 lg:pr-8">
         <div className="max-w-6xl mx-auto lg:mx-0 lg:max-w-[1400px]">
           <AdminNav
-            title={`${greeting()}!`}
+            title={firstName ? `${greeting()}, ${firstName}!` : `${greeting()}!`}
             actions={
               <a
                 href="/"

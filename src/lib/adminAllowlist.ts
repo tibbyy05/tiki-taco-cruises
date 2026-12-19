@@ -11,3 +11,11 @@ export const ADMIN_EMAILS = [
 
 export const isAdminEmail = (email: string | undefined | null): boolean =>
   !!email && ADMIN_EMAILS.includes(email.toLowerCase());
+
+// First names for the admin Home greeting. Admins not listed get a plain greeting.
+const ADMIN_FIRST_NAMES: Record<string, string> = {
+  'jeffrobert78@gmail.com': 'Jeff',
+};
+
+export const adminFirstName = (email: string | undefined | null): string | undefined =>
+  email ? ADMIN_FIRST_NAMES[email.toLowerCase()] : undefined;
