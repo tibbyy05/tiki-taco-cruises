@@ -8,7 +8,7 @@ export default function TermsOfService() {
       title="Terms of Service"
       metaTitle="Terms of Service | Tiki Taco Cruises Fort Lauderdale"
       metaDescription="The terms that apply when you book a private captained pontoon cruise with Tiki Taco Cruises in Fort Lauderdale, including pricing, guest limits, and conduct on board."
-      lastUpdated="August 2, 2026"
+      lastUpdated="December 21, 2026"
     >
       <p>
         These Terms of Service govern your use of <a href="https://tikitacocruises.com/">tikitacocruises.com</a>{' '}
@@ -38,8 +38,9 @@ export default function TermsOfService() {
 
       <h2>Booking and Payment</h2>
       <p>
-        Bookings are made through our online booking system or by contacting us directly, and are confirmed once
-        we acknowledge them. Payment is processed by Square; we do not store your payment card details.
+        Bookings are made by calling us or sending us a message, and are confirmed once we acknowledge them. We
+        will explain how to pay when we confirm your booking. This website does not collect or store payment card
+        details.
       </p>
 
       <h2>Changes, Cancellations, and Weather</h2>

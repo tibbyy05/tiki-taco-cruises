@@ -16,7 +16,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8888',
 ];
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'jeffrobert78@gmail.com'; // owner since Dec 2026
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL || 'info@lauderdaleboatrent.com'; // owner Jeff's business inbox since Dec 2026
 
 // Sender must be a SendGrid-verified identity. We do not control DNS for
 // tikitacocruises.com, so we send from the already-verified ai-genda.com and

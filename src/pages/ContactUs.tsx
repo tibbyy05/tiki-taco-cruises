@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram, MessageSquare, Music } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Music } from 'lucide-react';
 import SEO from '../components/SEO';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
@@ -24,11 +24,6 @@ const socials = [
     href: 'https://www.tiktok.com/@tikitacocruises',
     label: 'TikTok',
     Icon: Music,
-  },
-  {
-    href: 'https://wa.me/19543028790',
-    label: 'WhatsApp',
-    Icon: MessageSquare,
   },
 ];
 

@@ -1,4 +1,4 @@
-import { Anchor, MapPin, Phone, Mail, Clock, Facebook, Instagram, MessageSquare, Music } from 'lucide-react';
+import { Anchor, MapPin, Phone, Mail, Clock, Facebook, Instagram, Music } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export default function Footer() {
@@ -54,15 +54,6 @@ export default function Footer() {
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="https://wa.me/19543028790"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 sm:w-10 sm:h-10 bg-white/10 hover:bg-coral rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 min-h-[44px] min-w-[44px]"
-                aria-label="WhatsApp"
-              >
-                <MessageSquare className="w-5 h-5" />
               </a>
               <a
                 href="https://www.tiktok.com/@tikitacocruises"

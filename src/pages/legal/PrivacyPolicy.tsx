@@ -6,7 +6,7 @@ export default function PrivacyPolicy() {
       title="Privacy Policy"
       metaTitle="Privacy Policy | Tiki Taco Cruises Fort Lauderdale"
       metaDescription="How Tiki Taco Cruises collects, uses, and protects your information when you browse our site, contact us, or book a Fort Lauderdale pontoon cruise."
-      lastUpdated="August 2, 2026"
+      lastUpdated="December 21, 2026"
     >
       <p>
         This Privacy Policy explains how Tiki Taco Cruises (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
@@ -90,7 +90,6 @@ export default function PrivacyPolicy() {
         fulfil your booking:
       </p>
       <ul>
-        <li><strong>Square</strong> &mdash; booking and payment processing. Payment card details are entered directly with Square and are never stored on our servers.</li>
         <li><strong>SendGrid</strong> &mdash; delivers booking and enquiry emails to our team.</li>
         <li><strong>Supabase</strong> &mdash; database and media hosting for site content and booking records.</li>
         <li><strong>Netlify</strong> &mdash; website hosting and delivery.</li>
