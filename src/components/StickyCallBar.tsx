@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Phone, CalendarCheck } from 'lucide-react';
-import { openBookingFlow } from './Hero';
+import { Phone } from 'lucide-react';
 
 export default function StickyCallBar() {
   const location = useLocation();
@@ -28,7 +27,7 @@ export default function StickyCallBar() {
 
   return (
     <>
-      {/* Mobile: two-button bottom bar — slides in once the visitor scrolls,
+      {/* Mobile: Call Now bottom bar — slides in once the visitor scrolls,
           so it can't sit under (or get fat-fingered with) the browser's own
           bottom toolbar while the page is at rest */}
       <div
@@ -36,26 +35,14 @@ export default function StickyCallBar() {
           isScrolled ? 'translate-y-0 visible' : 'translate-y-full invisible'
         }`}
       >
-        {/* Fixed-height row so the bar is one size at every scroll position.
-            The !text-sm is required: index.css forces every <button> under
-            768px to 16px !important (iOS zoom guard), which otherwise makes
-            this half's label larger than the <a> half's. */}
-        <div className="grid grid-cols-2 divide-x divide-white/25 h-[52px]">
-          <a
-            href="tel:+19543028790" suppressHydrationWarning
-            className="flex items-center justify-center gap-2 text-white font-semibold !text-sm leading-none active:bg-coral/80"
-            data-gtm-id="call-to-book"
-          >
-            <Phone className="w-4 h-4 flex-shrink-0" /> Call Now
-          </a>
-          <button
-            onClick={openBookingFlow}
-            className="flex items-center justify-center gap-2 text-white font-semibold !text-sm leading-none active:bg-coral/80"
-            data-gtm-id="book-now"
-          >
-            <CalendarCheck className="w-4 h-4 flex-shrink-0" /> Check Availability
-          </button>
-        </div>
+        {/* Fixed-height row so the bar is one size at every scroll position */}
+        <a
+          href="tel:+19543028790" suppressHydrationWarning
+          className="flex items-center justify-center gap-2 h-[52px] text-white font-semibold text-base leading-none active:bg-coral/80"
+          data-gtm-id="call-to-book"
+        >
+          <Phone className="w-5 h-5 flex-shrink-0" /> Call Now
+        </a>
         {/* Home-indicator inset painted separately so it can never change the
             height of the touch row above it */}
         <div style={{ height: 'env(safe-area-inset-bottom)' }} aria-hidden="true" />
@@ -73,7 +60,7 @@ export default function StickyCallBar() {
           data-magnetic
           data-gtm-id="call-to-book"
         >
-          <Phone className="w-4 h-4 sm:w-5 sm:h-5" /><span className="cr-number" suppressHydrationWarning>Call to Book — (954) 302-8790</span>
+          <Phone className="w-4 h-4 sm:w-5 sm:h-5" /><span className="cr-number" suppressHydrationWarning>Call Now — (954) 302-8790</span>
         </a>
       </div>
     </>
