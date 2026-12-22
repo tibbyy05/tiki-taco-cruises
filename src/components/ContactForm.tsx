@@ -59,8 +59,8 @@ export default function ContactForm() {
         <h2 className="text-xl sm:text-2xl font-bold text-ocean mb-2">Message sent</h2>
         <p className="text-gray-700 text-base mb-6">
           Thanks — we&rsquo;ll get back to you shortly. For anything urgent, call{' '}
-          <a href="tel:+19547644344" className="text-coral font-semibold hover:underline">
-            <span className="cr-number" suppressHydrationWarning>(954) 764-4344</span>
+          <a href="tel:+19543028790" className="text-coral font-semibold hover:underline">
+            <span className="cr-number" suppressHydrationWarning>(954) 302-8790</span>
           </a>
           .
         </p>
@@ -139,11 +139,11 @@ export default function ContactForm() {
         </button>
 
         <p className="text-xs text-gray-700/70 mt-4">
-          Prefer to book right away? Use the{' '}
-          <a href="/#booking" className="text-ocean font-semibold hover:text-coral underline">
-            booking calendar
-          </a>{' '}
-          for live availability.
+          Prefer to book right away? Call{' '}
+          <a href="tel:+19543028790" className="text-ocean font-semibold hover:text-coral underline">
+            (954) 302-8790
+          </a>
+          .
         </p>
       </form>
     </div>

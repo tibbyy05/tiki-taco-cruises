@@ -27,8 +27,8 @@ const localBusinessSchema = {
       "image": [
         "https://tikitacocruises.com/Night_Intracoastal2.jpg"
       ],
-      "telephone": "+1-954-764-4344",
-      "email": "tikitacocruises@gmail.com",
+      "telephone": "+1-954-302-8790",
+      "email": "info@lauderdaleboatrent.com",
       "priceRange": `From ${money(minimumPrice(PRICING.minHours))}`,
       "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
       "address": {

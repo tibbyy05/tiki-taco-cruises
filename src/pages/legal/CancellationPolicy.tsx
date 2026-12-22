@@ -33,8 +33,8 @@ export default function CancellationPolicy() {
         easily we can move you to another slot:
       </p>
       <p>
-        Phone: <a href="tel:+19547644344">(954) 764-4344</a><br />
-        Email: <a href="mailto:Tikitacocruises@gmail.com">Tikitacocruises@gmail.com</a>
+        Phone: <a href="tel:+19543028790">(954) 302-8790</a><br />
+        Email: <a href="mailto:info@lauderdaleboatrent.com">info@lauderdaleboatrent.com</a>
       </p>
       <p>
         The specific notice period, deposit, and refund terms that apply to your booking are the ones confirmed
@@ -60,8 +60,8 @@ export default function CancellationPolicy() {
       <p>
         Tiki Taco Cruises<br />
         The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316<br />
-        Phone: <a href="tel:+19547644344">(954) 764-4344</a><br />
-        Email: <a href="mailto:Tikitacocruises@gmail.com">Tikitacocruises@gmail.com</a>
+        Phone: <a href="tel:+19543028790">(954) 302-8790</a><br />
+        Email: <a href="mailto:info@lauderdaleboatrent.com">info@lauderdaleboatrent.com</a>
       </p>
     </LegalPage>
   );

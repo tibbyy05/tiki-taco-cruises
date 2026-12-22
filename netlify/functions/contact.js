@@ -87,7 +87,7 @@ export const handler = async (event) => {
 
   if (!process.env.SENDGRID_API_KEY) {
     console.error('[contact] SENDGRID_API_KEY is not set');
-    return fail(500, 'Email is not configured. Please call us at (954) 764-4344.');
+    return fail(500, 'Email is not configured. Please call us at (954) 302-8790.');
   }
 
   sgMail.setApiKey(process.env.SENDGRID_API_KEY);
@@ -144,6 +144,6 @@ export const handler = async (event) => {
     // SendGrid puts the useful detail in response.body, not err.message.
     const detail = err && err.response && err.response.body;
     console.error('[contact] SendGrid send failed:', JSON.stringify(detail || (err && err.message)));
-    return fail(502, 'We could not send your message. Please call us at (954) 764-4344.');
+    return fail(502, 'We could not send your message. Please call us at (954) 302-8790.');
   }
 };

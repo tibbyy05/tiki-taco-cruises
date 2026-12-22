@@ -20,11 +20,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     document.documentElement.classList.add('cr-ready');
     if (window.__crInterval) clearInterval(window.__crInterval);
   }
+  // CallRail swaps this number. The site now shows (954) 302-8790, which
+  // CallRail isn't set to swap, so numbers show right away.
+  var CALLRAIL_SWAP_TARGET = '764-4344';
   function swapped(){
     var els = document.querySelectorAll('.cr-number');
     for (var i = 0; i < els.length; i++) {
       var t = els[i].textContent || '';
-      if (/\d{3}[\s.\-]?\d{4}/.test(t) && t.indexOf('764-4344') === -1) return true;
+      if (/\d{3}[\s.\-]?\d{4}/.test(t) && t.indexOf(CALLRAIL_SWAP_TARGET) === -1) return true;
     }
     return false;
   }

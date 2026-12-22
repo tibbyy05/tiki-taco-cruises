@@ -38,7 +38,7 @@ export default function NotFound() {
                 View Cruises
               </Link>
               <a
-                href="mailto:Tikitacocruises@gmail.com"
+                href="mailto:info@lauderdaleboatrent.com"
                 className="border-2 border-ocean text-ocean hover:bg-ocean hover:text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 min-h-[44px] flex items-center justify-center"
               >
                 Contact Us

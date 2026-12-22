@@ -26,7 +26,7 @@ const socials = [
     Icon: Music,
   },
   {
-    href: 'https://wa.me/19547644344',
+    href: 'https://wa.me/19543028790',
     label: 'WhatsApp',
     Icon: MessageSquare,
   },
@@ -66,19 +66,19 @@ export default function ContactUs() {
                   <li className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-coral flex-shrink-0 mt-1" />
                     <a
-                      href="tel:+19547644344" suppressHydrationWarning
+                      href="tel:+19543028790" suppressHydrationWarning
                       className="text-gray-700 hover:text-coral transition-colors text-base sm:text-lg"
                     >
-                      <span className="cr-number" suppressHydrationWarning>(954) 764-4344</span>
+                      <span className="cr-number" suppressHydrationWarning>(954) 302-8790</span>
                     </a>
                   </li>
                   <li className="flex items-start gap-3">
                     <Mail className="w-5 h-5 text-coral flex-shrink-0 mt-1" />
                     <a
-                      href="mailto:Tikitacocruises@gmail.com"
+                      href="mailto:info@lauderdaleboatrent.com"
                       className="text-gray-700 hover:text-coral transition-colors text-base sm:text-lg break-all"
                     >
-                      Tikitacocruises@gmail.com
+                      info@lauderdaleboatrent.com
                     </a>
                   </li>
                   <li className="flex items-start gap-3">
@@ -121,11 +121,11 @@ export default function ContactUs() {
                 </div>
 
                 <a
-                  href="/#booking"
-                  data-gtm-id="booking-calendar"
+                  href="tel:+19543028790"
+                  data-gtm-id="call-to-book"
                   className="inline-flex items-center justify-center bg-coral hover:bg-coral/90 text-white px-6 py-3 rounded-full text-base sm:text-lg font-semibold transition-all duration-300 hover:scale-105 hover:shadow-2xl min-h-[44px] w-full sm:w-auto"
                 >
-                  Booking Calendar
+                  Call to Book
                 </a>
               </div>
 

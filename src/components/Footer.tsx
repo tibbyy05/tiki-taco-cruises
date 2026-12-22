@@ -56,7 +56,7 @@ export default function Footer() {
                 <Instagram className="w-5 h-5" />
               </a>
               <a
-                href="https://wa.me/19547644344"
+                href="https://wa.me/19543028790"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 sm:w-10 sm:h-10 bg-white/10 hover:bg-coral rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 min-h-[44px] min-w-[44px]"
@@ -146,14 +146,14 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-coral flex-shrink-0" />
-                <a href="tel:+19547644344" suppressHydrationWarning className="text-teal hover:text-coral transition-colors text-sm sm:text-base min-h-[44px] flex items-center">
-                  <span className="cr-number" suppressHydrationWarning>(954) 764-4344</span>
+                <a href="tel:+19543028790" suppressHydrationWarning className="text-teal hover:text-coral transition-colors text-sm sm:text-base min-h-[44px] flex items-center">
+                  <span className="cr-number" suppressHydrationWarning>(954) 302-8790</span>
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-coral flex-shrink-0" />
-                <a href="mailto:Tikitacocruises@gmail.com" className="text-teal hover:text-coral transition-colors text-xs sm:text-sm break-all min-h-[44px] flex items-center">
-                  Tikitacocruises@gmail.com
+                <a href="mailto:info@lauderdaleboatrent.com" className="text-teal hover:text-coral transition-colors text-xs sm:text-sm break-all min-h-[44px] flex items-center">
+                  info@lauderdaleboatrent.com
                 </a>
               </li>
             </ul>

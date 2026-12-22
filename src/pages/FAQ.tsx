@@ -19,8 +19,8 @@ const faqSchema = {
       "image": [
         "https://tikitacocruises.com/Night_Intracoastal2.jpg"
       ],
-      "telephone": "+1-954-764-4344",
-      "email": "tikitacocruises@gmail.com",
+      "telephone": "+1-954-302-8790",
+      "email": "info@lauderdaleboatrent.com",
       "priceRange": `From ${money(minimumPrice(PRICING.minHours))}`,
       "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
       "address": {
@@ -64,8 +64,8 @@ const faqSchema = {
       ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+1-954-764-4344",
-        "email": "tikitacocruises@gmail.com",
+        "telephone": "+1-954-302-8790",
+        "email": "info@lauderdaleboatrent.com",
         "contactType": "customer service",
         "areaServed": "US",
         "availableLanguage": "English"
@@ -325,7 +325,7 @@ export default function FAQ() {
                 Reach out and our team will help you plan the perfect Fort Lauderdale cruise.
               </p>
               <a
-                href="mailto:Tikitacocruises@gmail.com"
+                href="mailto:info@lauderdaleboatrent.com"
                 className="inline-block bg-coral hover:bg-coral/90 text-white px-6 sm:px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-base min-h-[44px]"
               >
                 Contact Us

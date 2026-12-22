@@ -42,7 +42,7 @@ export default function StickyCallBar() {
             this half's label larger than the <a> half's. */}
         <div className="grid grid-cols-2 divide-x divide-white/25 h-[52px]">
           <a
-            href="tel:+19547644344" suppressHydrationWarning
+            href="tel:+19543028790" suppressHydrationWarning
             className="flex items-center justify-center gap-2 text-white font-semibold !text-sm leading-none active:bg-coral/80"
             data-gtm-id="call-to-book"
           >
@@ -68,12 +68,12 @@ export default function StickyCallBar() {
         }`}
       >
         <a
-          href="tel:+19547644344" suppressHydrationWarning
+          href="tel:+19543028790" suppressHydrationWarning
           className="bg-coral hover:bg-coral/90 text-white px-5 sm:px-7 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 text-sm sm:text-base magnetic-btn shadow-xl whitespace-nowrap inline-flex items-center gap-2 min-h-[44px]"
           data-magnetic
           data-gtm-id="call-to-book"
         >
-          <Phone className="w-4 h-4 sm:w-5 sm:h-5" /><span className="cr-number" suppressHydrationWarning>Call to Book — (954) 764-4344</span>
+          <Phone className="w-4 h-4 sm:w-5 sm:h-5" /><span className="cr-number" suppressHydrationWarning>Call to Book — (954) 302-8790</span>
         </a>
       </div>
     </>

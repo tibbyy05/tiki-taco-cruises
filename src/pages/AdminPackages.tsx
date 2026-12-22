@@ -260,8 +260,8 @@ export default function AdminPackages() {
           <div className="mb-6 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-4 flex gap-3 text-navy">
             <AlertTriangle className="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" />
             <p className="text-sm sm:text-base">
-              <span className="font-bold">Bookings are charged through Square.</span> Changing prices here updates the
-              website only. Make the same change in Square so customers are charged the price they see.
+              <span className="font-bold">Online booking is off for now.</span> Guests call or message to book, so
+              quote them the prices shown here. Once online booking is back, change prices there too.
             </p>
           </div>
 
@@ -389,7 +389,7 @@ export default function AdminPackages() {
         title="Update the website?"
         message={
           priceChanges.length
-            ? `${priceChanges.join(' · ')}. Every page will show the new prices in about 3 minutes. Remember to change Square too.`
+            ? `${priceChanges.join(' · ')}. Every page will show the new prices in about 3 minutes.`
             : 'Your package changes will show on the website in about 3 minutes.'
         }
         confirmLabel="Yes, update the website"

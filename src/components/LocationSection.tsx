@@ -29,10 +29,10 @@ export default function LocationSection() {
             </a>
             <p className="mb-4">
               <a
-                href="tel:+19547644344" suppressHydrationWarning
+                href="tel:+19543028790" suppressHydrationWarning
                 className="text-coral hover:text-coral/80 font-semibold text-base sm:text-lg transition-colors"
               >
-                <span className="cr-number" suppressHydrationWarning>(954) 764-4344</span>
+                <span className="cr-number" suppressHydrationWarning>(954) 302-8790</span>
               </a>
             </p>
             <p className="text-gray-700 text-base sm:text-lg mb-6">

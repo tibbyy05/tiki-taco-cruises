@@ -10,8 +10,8 @@ const jsonLd = {
       "@id": "https://tikitacocruises.com/#business",
       "name": "Tiki Taco Cruises",
       "url": "https://tikitacocruises.com/",
-      "telephone": "+1-954-764-4344",
-      "email": "tikitacocruises@gmail.com",
+      "telephone": "+1-954-302-8790",
+      "email": "info@lauderdaleboatrent.com",
       "logo": "https://tikitacocruises.com/tiki-taco-logo.png",
       "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
       "address": {
