@@ -126,7 +126,7 @@ const Gallery: React.FC = () => {
               "name": "Tiki Taco",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "1881 SE 17th St",
+                "streetAddress": "301 Seabreeze Blvd",
                 "addressLocality": "Fort Lauderdale",
                 "addressRegion": "FL",
                 "postalCode": "33316"
@@ -216,7 +216,7 @@ const Gallery: React.FC = () => {
               a glimpse of what awaits.
             </p>
             <p>
-              All tours depart from The Hilton Marina and include a professional USCG Licensed Captain, 
+              All tours depart from 301 Seabreeze Blvd and include a professional USCG Licensed Captain, 
               premium amenities, and everything you need for an amazing day on the water. Browse our 
               gallery to see why Tiki Taco is Fort Lauderdale's top-rated pontoon rental service!
             </p>

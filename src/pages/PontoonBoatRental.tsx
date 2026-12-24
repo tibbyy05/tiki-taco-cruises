@@ -34,7 +34,7 @@ const faqs = [
   {
     question: 'Where does the pontoon rental depart from?',
     answer:
-      'All rentals depart from the Hilton Marina at 1881 SE 17th St, Fort Lauderdale, FL 33316 — minutes from the beach, Las Olas, and downtown.',
+      'All rentals depart from 301 Seabreeze Blvd, Fort Lauderdale, FL 33316 — minutes from the beach, Las Olas, and downtown.',
   },
   {
     question: 'Where can we go during the rental?',
@@ -54,10 +54,10 @@ const jsonLd = {
       "telephone": "+1-954-302-8790",
       "email": "info@lauderdaleboatrent.com",
       "logo": "https://tikitacocruises.com/tiki-taco-logo.png",
-      "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1881 SE 17th St",
+        "streetAddress": "301 Seabreeze Blvd",
         "addressLocality": "Fort Lauderdale",
         "addressRegion": "FL",
         "postalCode": "33316",
@@ -171,7 +171,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Departure point",
-          "value": "The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316"
+          "value": "301 Seabreeze Blvd, Fort Lauderdale, FL 33316"
         }
       ],
       "offers": {
@@ -323,7 +323,7 @@ export default function PontoonBoatRental() {
             {[
               { icon: Anchor, title: 'Captain & Fuel Included', text: 'A USCG-licensed captain drives — no boating license or experience needed.' },
               { icon: Users, title: 'Always Private', text: 'Never shared with strangers. Every rental is just your group on board.' },
-              { icon: MapPin, title: 'Hilton Marina Departure', text: '1881 SE 17th St — minutes from the beach, Las Olas, and downtown.' },
+              { icon: MapPin, title: 'Seabreeze Blvd Departure', text: '301 Seabreeze Blvd — minutes from the beach, Las Olas, and downtown.' },
             ].map((item, index) => (
               <div key={index} className="bg-sand/40 rounded-2xl p-6 text-center">
                 <item.icon className="w-10 h-10 text-coral mx-auto mb-3" />

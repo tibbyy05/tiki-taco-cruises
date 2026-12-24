@@ -13,10 +13,10 @@ const jsonLd = {
       "telephone": "+1-954-302-8790",
       "email": "info@lauderdaleboatrent.com",
       "logo": "https://tikitacocruises.com/tiki-taco-logo.png",
-      "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1881 SE 17th St",
+        "streetAddress": "301 Seabreeze Blvd",
         "addressLocality": "Fort Lauderdale",
         "addressRegion": "FL",
         "postalCode": "33316",
@@ -141,7 +141,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Departure point",
-          "value": "The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316"
+          "value": "301 Seabreeze Blvd, Fort Lauderdale, FL 33316"
         }
       ],
       "offers": {
@@ -226,7 +226,7 @@ export default function LasOlasBoatTour() {
           'Floating Water Mat',
           'Cup Holders & Seating for 12+',
           'USB Charging Ports',
-          'Departure from The Hilton Marina',
+          'Departure from 301 Seabreeze Blvd',
         ],
       }}
       itinerary={{
@@ -235,7 +235,7 @@ export default function LasOlasBoatTour() {
           {
             label: '1',
             heading: 'Hour 1: Departure & Las Olas Cruise',
-            description: 'Depart from The Hilton Marina and cruise past the iconic Las Olas Boulevard area. Take in the luxury waterfront homes, yachts, and vibrant energy of Fort Lauderdale.',
+            description: 'Depart from 301 Seabreeze Blvd and cruise past the iconic Las Olas Boulevard area. Take in the luxury waterfront homes, yachts, and vibrant energy of Fort Lauderdale.',
           },
           {
             label: '2-3',
@@ -245,7 +245,7 @@ export default function LasOlasBoatTour() {
           {
             label: '4',
             heading: 'Hour 4: Return Journey',
-            description: 'Cruise back to The Hilton Marina along the waterway, soaking in the views and wrapping up an unforgettable party on the water.',
+            description: 'Cruise back to 301 Seabreeze Blvd along the waterway, soaking in the views and wrapping up an unforgettable party on the water.',
           },
         ],
       }}
@@ -269,7 +269,7 @@ export default function LasOlasBoatTour() {
         },
         {
           question: 'Where does this cruise depart from?',
-          answer: 'All cruises depart from The Hilton Marina at 1881 SE 17th St, Fort Lauderdale, FL 33316.',
+          answer: 'All cruises depart from 301 Seabreeze Blvd, Fort Lauderdale, FL 33316.',
         },
       ]}
       relatedRoutes={[

@@ -159,7 +159,7 @@ export default function CruiseDestinations() {
               "telephone": "+1-954-302-8790",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "1881 SE 17th St",
+                "streetAddress": "301 Seabreeze Blvd",
                 "addressLocality": "Fort Lauderdale",
                 "addressRegion": "FL",
                 "postalCode": "33316",
@@ -389,7 +389,7 @@ export default function CruiseDestinations() {
                 enjoy stunning sunset views along the coast, we have the perfect destination for your group.
               </p>
               <p>
-                All our destinations depart from The Hilton Marina (1881 SE 17th St, Fort Lauderdale) and include
+                All our destinations depart from 301 Seabreeze Blvd, Fort Lauderdale, and include
                 a professional USCG Licensed Captain, premium amenities, fuel, and all safety equipment. Cruises are
                 booked by the hour with a {numberWord(PRICING.minHours)}-hour minimum, so you can customize your Fort Lauderdale pontoon
                 experience to match your preferences and budget.

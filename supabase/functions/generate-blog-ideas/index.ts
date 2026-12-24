@@ -19,7 +19,7 @@ About the business:
 - 4-Hour Private Cruise (custom routes, BYOB, up to 12 guests) and 2-Hour Open Charter (per-seat for individuals/small groups)
 - Routes: New River, North-Bound Scenic (sandbar), Las Olas, Intracoastal Waterway, Sunset Cruise
 - Audiences: tourists, locals planning birthdays/bachelorettes/corporate events/date nights, snowbirds, travel planners
-- Departs from The Hilton Marina
+- Departs from 301 Seabreeze Blvd
 
 Pitch exactly 3 blog post ideas. Make them DISTINCT — different audiences, occasions, seasons, or angles. The goal is marketable content that drives bookings and ranks for relevant searches.
 

@@ -18,8 +18,8 @@ export default function TermsOfService() {
 
       <h2>What We Provide</h2>
       <p>
-        Tiki Taco Cruises operates private, captained tiki-style pontoon cruises departing from The Hilton Marina,
-        1881 SE 17th St, Fort Lauderdale, FL 33316. Every cruise is private to your group and includes a
+        Tiki Taco Cruises operates private, captained tiki-style pontoon cruises departing from 
+        301 Seabreeze Blvd, Fort Lauderdale, FL 33316. Every cruise is private to your group and includes a
         USCG-licensed captain and fuel. This is a captained charter &mdash; we do not offer bareboat rentals, and
         no boating licence is required of you.
       </p>
@@ -95,7 +95,7 @@ export default function TermsOfService() {
       <h2>Contact Us</h2>
       <p>
         Tiki Taco Cruises<br />
-        The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316<br />
+        301 Seabreeze Blvd, Fort Lauderdale, FL 33316<br />
         Phone: <a href="tel:+19543028790">(954) 302-8790</a><br />
         Email: <a href="mailto:info@lauderdaleboatrent.com">info@lauderdaleboatrent.com</a>
       </p>

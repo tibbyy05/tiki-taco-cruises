@@ -1,7 +1,7 @@
 export default function LocationSection() {
   const mapsUrl =
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.892963639084!2d-80.12278532393849!3d26.102412477139588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80ab96de1f60856b%3A0xf7b83ebff1272e6!2sTiki%20Taco%20Cruises!5e0!3m2!1sen!2sus!4v1781679173728!5m2!1sen!2sus';
-  const gbpUrl = 'https://www.google.com/maps?cid=1115630382324282086';
+    'https://www.google.com/maps?q=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316&z=16&output=embed';
+  const addressUrl = 'https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316';
 
   return (
     <section className="bg-sand px-4 py-12 sm:py-16 md:py-20">
@@ -11,7 +11,7 @@ export default function LocationSection() {
             Visit us in Fort Lauderdale
           </h2>
           <p className="text-base sm:text-lg text-gray-700 max-w-2xl mx-auto">
-            Conveniently located at the Hilton Marina, your starting point for exploring Fort Lauderdale by boat.
+            Conveniently located at 301 Seabreeze Blvd, your starting point for exploring Fort Lauderdale by boat.
           </p>
         </div>
 
@@ -19,12 +19,12 @@ export default function LocationSection() {
           <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg">
             <h3 className="text-xl sm:text-2xl font-bold text-ocean mb-4">Tiki Taco Cruises</h3>
             <a
-              href={gbpUrl}
+              href={addressUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-700 hover:text-coral text-base sm:text-lg mb-4 block transition-colors"
             >
-              <span className="block mb-1">1881 SE 17th St</span>
+              <span className="block mb-1">301 Seabreeze Blvd</span>
               <span className="block">Fort Lauderdale, FL 33316</span>
             </a>
             <p className="mb-4">
@@ -39,7 +39,7 @@ export default function LocationSection() {
               Hours: Daily 7:00 AM – 10:30 PM
             </p>
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=1881%20SE%2017th%20St%2C%20Fort%20Lauderdale%2C%20FL%2033316"
+              href="https://www.google.com/maps/dir/?api=1&destination=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center bg-coral hover:bg-coral/90 text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105"

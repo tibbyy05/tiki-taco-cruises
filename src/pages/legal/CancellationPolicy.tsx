@@ -44,7 +44,7 @@ export default function CancellationPolicy() {
 
       <h2>Late Arrivals</h2>
       <p>
-        Cruises depart from The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316. Please arrive in good
+        Cruises depart from 301 Seabreeze Blvd, Fort Lauderdale, FL 33316. Please arrive in good
         time &mdash; a late arrival may shorten your cruise, since the following booking&rsquo;s departure time
         cannot be moved.
       </p>
@@ -59,7 +59,7 @@ export default function CancellationPolicy() {
       <h2>Questions</h2>
       <p>
         Tiki Taco Cruises<br />
-        The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316<br />
+        301 Seabreeze Blvd, Fort Lauderdale, FL 33316<br />
         Phone: <a href="tel:+19543028790">(954) 302-8790</a><br />
         Email: <a href="mailto:info@lauderdaleboatrent.com">info@lauderdaleboatrent.com</a>
       </p>

@@ -34,7 +34,7 @@ export default function Footer() {
               <span className="text-xl sm:text-2xl font-bold">Tiki Taco</span>
             </div>
             <p className="text-white/80 mb-4 sm:mb-6 text-sm sm:text-base">
-              Experience the ultimate Fort Lauderdale boating adventure with our premium pontoon rentals from The Hilton Marina.
+              Experience the ultimate Fort Lauderdale boating adventure with our premium pontoon rentals from 301 Seabreeze Blvd.
             </p>
             <div className="flex gap-3 sm:gap-4">
               <a
@@ -130,8 +130,7 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-coral flex-shrink-0 mt-1" />
                 <span className="text-white/80 text-sm sm:text-base">
-                  The Hilton Marina<br />
-                  1881 SE 17th St<br />
+                  301 Seabreeze Blvd<br />
                   Fort Lauderdale, FL 33316
                 </span>
               </li>

@@ -30,10 +30,10 @@ const localBusinessSchema = {
       "telephone": "+1-954-302-8790",
       "email": "info@lauderdaleboatrent.com",
       "priceRange": `From ${money(minimumPrice(PRICING.minHours))}`,
-      "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1881 SE 17th St",
+        "streetAddress": "301 Seabreeze Blvd",
         "addressLocality": "Fort Lauderdale",
         "addressRegion": "FL",
         "postalCode": "33316",
@@ -41,8 +41,8 @@ const localBusinessSchema = {
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 26.0998,
-        "longitude": -80.1186
+        "latitude": 26.1193,
+        "longitude": -80.1059
       },
       "areaServed": {
         "@type": "City",

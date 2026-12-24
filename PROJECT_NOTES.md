@@ -23,7 +23,7 @@ current.**
 |---|---|
 | Business name | Tiki Taco Cruises |
 | Phone | (954) 764-4344 |
-| Address | The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316 |
+| Address | 301 Seabreeze Blvd, Fort Lauderdale, FL 33316 (moved from the Hilton Marina, 1881 SE 17th St, Dec 23 2026) |
 | TikTok | @tikitacocruises |
 | Email | Tikitacocruises@gmail.com |
 

@@ -7,7 +7,7 @@ import CompactReviews from '../components/CompactReviews';
 import ContactForm from '../components/ContactForm';
 
 const MAP_EMBED_SRC =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3582.892963639084!2d-80.12278532393849!3d26.102412477139588!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80ab96de1f60856b%3A0xf7b83ebff1272e6!2sTiki%20Taco%20Cruises!5e0!3m2!1sen!2sus!4v1781679173728!5m2!1sen!2sus';
+  'https://www.google.com/maps?q=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316&z=16&output=embed';
 
 const socials = [
   {
@@ -79,12 +79,12 @@ export default function ContactUs() {
                   <li className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-coral flex-shrink-0 mt-1" />
                     <a
-                      href="https://www.google.com/maps?cid=1115630382324282086"
+                      href="https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-700 hover:text-coral transition-colors text-base sm:text-lg"
                     >
-                      1881 SE 17th St<br />
+                      301 Seabreeze Blvd<br />
                       Fort Lauderdale, FL 33316
                     </a>
                   </li>

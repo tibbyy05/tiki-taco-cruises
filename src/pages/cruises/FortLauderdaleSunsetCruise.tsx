@@ -20,10 +20,10 @@ const jsonLd = {
       "telephone": "+1-954-302-8790",
       "email": "info@lauderdaleboatrent.com",
       "logo": "https://tikitacocruises.com/tiki-taco-logo.png",
-      "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1881 SE 17th St",
+        "streetAddress": "301 Seabreeze Blvd",
         "addressLocality": "Fort Lauderdale",
         "addressRegion": "FL",
         "postalCode": "33316",
@@ -153,7 +153,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Departure point",
-          "value": "The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316"
+          "value": "301 Seabreeze Blvd, Fort Lauderdale, FL 33316"
         }
       ],
       "offers": {

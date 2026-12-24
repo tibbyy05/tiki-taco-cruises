@@ -13,10 +13,10 @@ const jsonLd = {
       "telephone": "+1-954-302-8790",
       "email": "info@lauderdaleboatrent.com",
       "logo": "https://tikitacocruises.com/tiki-taco-logo.png",
-      "hasMap": "https://www.google.com/maps?cid=1115630382324282086",
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=301%20Seabreeze%20Blvd%2C%20Fort%20Lauderdale%2C%20FL%2033316",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "1881 SE 17th St",
+        "streetAddress": "301 Seabreeze Blvd",
         "addressLocality": "Fort Lauderdale",
         "addressRegion": "FL",
         "postalCode": "33316",
@@ -141,7 +141,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Departure point",
-          "value": "The Hilton Marina, 1881 SE 17th St, Fort Lauderdale, FL 33316"
+          "value": "301 Seabreeze Blvd, Fort Lauderdale, FL 33316"
         }
       ],
       "offers": {
@@ -226,7 +226,7 @@ export default function NewRiverCruise() {
           'Floating Water Mat',
           'Cup Holders & Seating for 12+',
           'USB Charging Ports',
-          'Departure from The Hilton Marina',
+          'Departure from 301 Seabreeze Blvd',
         ],
       }}
       itinerary={{
@@ -235,7 +235,7 @@ export default function NewRiverCruise() {
           {
             label: '1',
             heading: 'Hour 1: Departure & New River Entrance',
-            description: 'Depart from The Hilton Marina and cruise toward the New River, passing through Fort Lauderdale\'s downtown waterfront. Take in the city skyline and early waterfront landmarks.',
+            description: 'Depart from 301 Seabreeze Blvd and cruise toward the New River, passing through Fort Lauderdale\'s downtown waterfront. Take in the city skyline and early waterfront landmarks.',
           },
           {
             label: '2-3',
@@ -245,7 +245,7 @@ export default function NewRiverCruise() {
           {
             label: '4',
             heading: 'Hour 4: Return Journey',
-            description: 'Enjoy a relaxing return cruise to The Hilton Marina, soaking in the views you may have missed and wrapping up a memorable day on the water.',
+            description: 'Enjoy a relaxing return cruise to 301 Seabreeze Blvd, soaking in the views you may have missed and wrapping up a memorable day on the water.',
           },
         ],
       }}
@@ -261,7 +261,7 @@ export default function NewRiverCruise() {
       faqs={[
         {
           question: 'Where does the New River Cruise depart from?',
-          answer: 'All cruises depart from The Hilton Marina at 1881 SE 17th St, Fort Lauderdale, FL 33316.',
+          answer: 'All cruises depart from 301 Seabreeze Blvd, Fort Lauderdale, FL 33316.',
         },
         {
           question: 'Is this cruise suitable for children?',
