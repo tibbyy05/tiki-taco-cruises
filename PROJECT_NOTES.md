@@ -201,6 +201,23 @@ nothing). The Supabase **CLI is logged in and linked**, so:
 `npx supabase projects api-keys --project-ref vjiybpiuquttbaimywbt` returns the service-role
 key. That is how the blog post content was corrected directly.
 
+## FAREHARBOR IS THE SOURCE OF TRUTH (December 26, 2026) — LIVE, commit 3e6f7cd
+
+**Start here for pricing. Supersedes every price and Square note below.**
+
+- Booking link lives in `src/lib/booking.ts`; all Book Now / Check Availability buttons use it.
+- Private: $300/hour, 2-hour minimum, flat for up to 18 guests, no extra-person charge.
+  2–8 hours: $600 / $900 / $1,200 / $1,500 / $1,700 / $1,900 / $2,100. FareHarbor adds 13% taxes & fees.
+- Open party (shared): 2 hours $60 per person, 3-hour sandbar $70 per person.
+- Starts hourly from 8 AM, finishing by 10 PM. Full refund or credit with 24 hours' notice; no-shows pay in full.
+- Hourly rate, minimum and guest numbers: Admin → Prices (`tiki_site_content`). Long-cruise rate, shared
+  prices and the tax percentage: `src/lib/siteContent.ts`. 6–8 hour and shared prices are also typed into
+  `public/llms.txt`. The admin only changes website text; FareHarbor is changed separately.
+- The one-off price and blog update is `supabase/migrations/20261226_match_fareharbor_prices.sql` (already run).
+
+Open: Jeff to confirm these prices (they replaced the $250/hour he saved Dec 24), make a real test booking,
+and consider adding the Tiki Taco name to the FareHarbor page, which says Barefoot Boat Rental.
+
 ## BATCH 7 — Kosta SEO email (August 13, 2026) — BUILT, NOT YET PUSHED
 
 Kosta's 5-item email. Pricing changed twice mid-batch; Taco's number below is the final one.
