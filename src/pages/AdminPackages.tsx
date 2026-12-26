@@ -9,7 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   PACKAGE_ORDER,
   SITE_CONTENT,
-  extraGuestRange,
+  guestPricing,
   hoursLabel,
   minimumPrice,
   money,
@@ -25,7 +25,7 @@ const PRICE_FIELDS: Array<{ key: keyof SiteContent['pricing']; label: string; he
   { key: 'minHours', label: 'Minimum booking', help: 'Shortest cruise people can book (except morning & sunset).', suffix: 'hours' },
   { key: 'includedGuests', label: 'Guests included', help: 'How many people the hourly price covers.', suffix: 'guests' },
   { key: 'maxGuests', label: 'Most guests allowed', help: 'The boat’s maximum, including extra guests.', suffix: 'guests' },
-  { key: 'extraGuestFee', label: 'Extra guest fee', help: 'Charged for each guest above the included number.', prefix: '$' },
+  { key: 'extraGuestFee', label: 'Extra guest fee', help: 'Charged for each guest above the included number. 0 = one flat price.', prefix: '$' },
 ];
 
 function problemWith(c: SiteContent): string | null {
@@ -35,10 +35,11 @@ function problemWith(c: SiteContent): string | null {
   if (!whole(p.minHours) || p.minHours < 1 || p.minHours > 12) return 'Minimum booking needs to be between 1 and 12 hours.';
   if (!whole(p.includedGuests) || p.includedGuests < 1) return 'Guests included needs to be at least 1.';
   if (!whole(p.maxGuests) || p.maxGuests > 200) return 'Most guests allowed needs to be a whole number.';
-  if (p.maxGuests <= p.includedGuests)
-    return 'Most guests allowed needs to be higher than guests included. To stop offering extra guests, contact Ai-genda.';
-  if (!whole(p.extraGuestFee) || p.extraGuestFee < 1)
-    return 'Extra guest fee needs to be a whole dollar amount of at least $1. To stop charging for extra guests, contact Ai-genda.';
+  if (p.maxGuests < p.includedGuests) return 'Most guests allowed can’t be lower than guests included.';
+  if (!whole(p.extraGuestFee) || p.extraGuestFee < 0)
+    return 'Extra guest fee needs to be a whole dollar amount. Use 0 for no extra charge.';
+  if (p.maxGuests > p.includedGuests && p.extraGuestFee === 0)
+    return 'With no extra guest fee, set guests included to the same number as most guests allowed.';
   for (const { key } of PACKAGE_ORDER) {
     if (!c.packages[key].name.trim()) return 'Every package needs a name.';
     if (!c.packages[key].tagline.trim()) return `Add a short description for “${c.packages[key].name.trim()}”.`;
@@ -260,8 +261,8 @@ export default function AdminPackages() {
           <div className="mb-6 rounded-2xl border-2 border-amber-300 bg-amber-50 px-5 py-4 flex gap-3 text-navy">
             <AlertTriangle className="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" />
             <p className="text-sm sm:text-base">
-              <span className="font-bold">Online booking is off for now.</span> Guests call or message to book, so
-              quote them the prices shown here. Once online booking is back, change prices there too.
+              <span className="font-bold">FareHarbor sets what guests are charged.</span> Changing a price here only
+              changes what the website says, so make the same change in FareHarbor.
             </p>
           </div>
 
@@ -300,8 +301,7 @@ export default function AdminPackages() {
                   {previewOk ? (
                     <p className="text-navy">
                       {money(p.hourlyRate)} per hour with a {p.minHours}-hour minimum, so a {p.minHours}-hour cruise is{' '}
-                      <strong>{money(minimumPrice(p.minHours, p))}</strong>. Covers {p.includedGuests} guests; the boat holds up
-                      to {p.maxGuests}, and guests {extraGuestRange(p)} are {money(p.extraGuestFee)} each. Morning & sunset
+                      <strong>{money(minimumPrice(p.minHours, p))}</strong>. {guestPricing(p)} Morning & sunset
                       cruises: {hoursLabel(draft.packages.sunset.minHours)} for{' '}
                       <strong>{money(minimumPrice(draft.packages.sunset.minHours, p))}</strong>.
                     </p>

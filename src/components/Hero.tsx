@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Phone, Users, Clock, Anchor, Snowflake, Fuel, Music2 } from 'lucide-react';
 import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../data/mockData';
 import { PRICING } from '../lib/siteContent';
+import { bookingLinkProps } from '../lib/booking';
 
 const slides = [
   { src: '/hero-slide-1.jpg', alt: 'Guests boarding a Tiki Taco cruise at the dock in Fort Lauderdale' },
@@ -66,25 +67,12 @@ function HeroCarousel() {
 
 const features = [
   { icon: Users, title: `Up to ${PRICING.maxGuests} Guests`, lines: [`Up to ${PRICING.maxGuests}`, 'Guests'], detail: 'Private group cruises' },
-  { icon: Fuel, title: 'Fuel Included', lines: ['Fuel', 'Included'], detail: 'No hidden fees or surprises' },
+  { icon: Fuel, title: 'Fuel Included', lines: ['Fuel', 'Included'], detail: 'No fuel surcharge' },
   { icon: Anchor, title: 'Licensed Captain', lines: ['Licensed', 'Captain'], detail: 'USCG Licensed & Experienced' },
   { icon: Snowflake, title: 'Ice & Cooler', lines: ['Ice & Cooler', 'Included'], detail: 'Included at no extra charge' },
-  { icon: Clock, title: '2 or 4 Hours', lines: ['2 or 4', 'Hours'], detail: 'Morning, Afternoon, Sunset & More' },
+  { icon: Clock, title: '2 to 8 Hours', lines: ['2 to 8', 'Hours'], detail: 'Morning, Afternoon, Sunset & More' },
   { icon: Music2, title: 'Bluetooth Sound', lines: ['Bluetooth', 'Sound'], detail: 'Connect & play your favorite tunes' },
 ];
-
-export function openBookingFlow() {
-  if (window.location.pathname === '/') {
-    const bookingSection = document.getElementById('booking');
-    bookingSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    window.dispatchEvent(new CustomEvent('open-booking-modal'));
-    const modalOpener = (window as { openBookingModal?: () => void }).openBookingModal;
-    modalOpener?.();
-    return;
-  }
-  sessionStorage.setItem('open-booking-modal', 'true');
-  window.location.href = '/#booking';
-}
 
 export default function Hero() {
   return (
@@ -141,7 +129,7 @@ export default function Hero() {
               </svg>
             </h1>
             <p className="lg:hidden text-[0.95rem] text-white/90 leading-snug mb-4 max-w-md mx-auto">
-              Private 2- and 4-hour cruises with your own licensed captain.
+              Private 2- to 8-hour cruises with your own licensed captain.
             </p>
             <p className="hidden lg:block text-lg text-white/90 leading-relaxed mb-7 max-w-md lg:mx-0">
               Cruise the scenic waterways of Fort Lauderdale on a private tiki boat with a
@@ -151,14 +139,13 @@ export default function Hero() {
             {/* Mobile CTA pair — booking-first, matching the mock. Desktop keeps
                 the call-to-book button below. */}
             <div className="lg:hidden flex flex-col items-stretch gap-2.5 mb-3">
-              <button
-                type="button"
-                onClick={openBookingFlow}
+              <a
+                {...bookingLinkProps}
                 className="w-full justify-center bg-coral hover:bg-coral/90 text-white px-6 py-3 rounded-lg font-semibold !text-[length:1.2075rem] inline-flex items-center h-[50px] transition-colors"
                 data-gtm-id="check-availability"
               >
                 Check Availability
-              </button>
+              </a>
               <a
                 href="/cruise-destinations/"
                 className="w-full justify-center border border-white/50 hover:border-white hover:bg-white/10 text-white px-6 py-3 rounded-lg font-semibold text-[length:0.95rem] inline-flex items-center h-[50px] transition-colors"

@@ -15,6 +15,7 @@
  *     relatedRoutes={[{ name: "...", path: "/...", description: "..." }]}
  *   />
  */
+import { TAX_NOTE } from '../lib/siteContent';
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Clock, Users, Check, ArrowRight, ChevronRight, ChevronDown, Phone } from 'lucide-react';
@@ -51,7 +52,7 @@ export interface CruisePagePricing {
   includedGuests: string;
   /** Vessel capacity, e.g. "18". */
   maxCapacity: string;
-  /** Fee for each guest above includedGuests, e.g. "$60 each". */
+  /** Fee for each guest above includedGuests, e.g. "$60 each"; empty when one flat price covers everyone. */
   extraGuestFee: string;
   startTimes: string[];
 }
@@ -198,9 +199,9 @@ export default function CruisePage({
             </div>
             <div className="bg-sand/40 rounded-xl p-4 col-span-2 lg:col-span-1">
               <dt className="text-sm text-ocean/70">
-                {`Guests ${Number(pricing.includedGuests) + 1}–${pricing.maxCapacity}`}
+                {pricing.extraGuestFee ? `Guests ${Number(pricing.includedGuests) + 1}–${pricing.maxCapacity}` : 'Extra-person charge'}
               </dt>
-              <dd className="text-lg sm:text-xl font-bold text-ocean price-text">{pricing.extraGuestFee}</dd>
+              <dd className="text-lg sm:text-xl font-bold text-ocean price-text">{pricing.extraGuestFee || 'None'}</dd>
             </div>
           </dl>
 
@@ -257,10 +258,10 @@ export default function CruisePage({
                   {`${pricing.rate} · ${pricing.minimumHours} minimum`}
                 </div>
                 <div className="text-ocean/70 text-sm sm:text-base">
-                  {`${pricing.minimumHours} for ${pricing.minimumPrice} · ${pricing.includedGuests} guests included`}
+                  {`${pricing.minimumHours} for ${pricing.minimumPrice} · ${pricing.extraGuestFee ? `${pricing.includedGuests} guests included` : 'one flat price'}`}
                 </div>
                 <div className="text-ocean/60 text-sm mt-1">
-                  {`Up to ${pricing.maxCapacity} guests · guests ${Number(pricing.includedGuests) + 1}–${pricing.maxCapacity} are ${pricing.extraGuestFee}`}
+                  {`Up to ${pricing.maxCapacity} guests${pricing.extraGuestFee ? ` · guests ${Number(pricing.includedGuests) + 1}–${pricing.maxCapacity} are ${pricing.extraGuestFee}` : ''} · ${TAX_NOTE.toLowerCase()}`}
                 </div>
               </div>
               <div className="mt-6">

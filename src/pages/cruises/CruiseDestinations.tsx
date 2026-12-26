@@ -5,7 +5,8 @@ import SEO from '../../components/SEO';
 import Navigation from '../../components/Navigation';
 import Footer from '../../components/Footer';
 import SquareBooking from '../../components/SquareBooking';
-import { PRICING, PACKAGES, money, numberWord, minimumPrice, firstExtraGuest, priceLines, hoursLabel } from '../../lib/siteContent';
+import { bookingLinkProps } from '../../lib/booking';
+import { PRICING, PACKAGES, money, numberWord, minimumPrice, PRIVATE_HOURS, OPEN_CRUISES, TAX_NOTE, privatePrice, priceLines, hoursLabel } from '../../lib/siteContent';
 
 interface CruiseCard {
   title: string;
@@ -19,8 +20,8 @@ interface CruiseCard {
 
 const HOURLY_PRICING = {
   duration: `${PRICING.minHours} Hr Minimum`,
-  capacity: `Up to ${PRICING.maxGuests} Guests (${PRICING.includedGuests} included)`,
-  price: `${money(PRICING.hourlyRate)}/hour · ${hoursLabel(PRICING.minHours)} from ${money(minimumPrice(PRICING.minHours))} · up to ${PRICING.maxGuests} guests (${PRICING.includedGuests} included, guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each)`,
+  capacity: `Up to ${PRICING.maxGuests} Guests`,
+  price: `${money(PRICING.hourlyRate)}/hour · ${hoursLabel(PRICING.minHours)} from ${money(minimumPrice(PRICING.minHours))} · ${priceLines().guests.toLowerCase()}`,
 };
 
 const featuredCruises: CruiseCard[] = [
@@ -287,7 +288,7 @@ export default function CruiseDestinations() {
                 </p>
                 <ul className="space-y-3 mb-8">
                   {[
-                    `${priceLines().guests} · always private`,
+                    `${priceLines().guests} · just your group`,
                     'Captain & fuel included — no license needed',
                     'BYOB with cooler & ice on board',
                     priceLines(PACKAGES['pontoon'].minHours).startingAt,
@@ -332,6 +333,54 @@ export default function CruiseDestinations() {
                 <CruiseCardComponent key={i} cruise={cruise} />
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Price list — matches FareHarbor */}
+        <section className="py-12 sm:py-16 md:py-20 px-4 bg-sand/20" id="prices">
+          <div className="max-w-5xl mx-auto">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-ocean mb-8 sm:mb-12 text-center">
+              Cruise Prices
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+                <h3 className="text-2xl font-bold text-ocean mb-1">Private Cruises</h3>
+                <p className="text-ocean/70 mb-5">{`Just your group · ${priceLines().guests.toLowerCase()}`}</p>
+                <dl className="divide-y divide-ocean/10">
+                  {PRIVATE_HOURS.filter((h) => h >= PRICING.minHours).map((h) => (
+                    <div key={h} className="flex justify-between py-2.5 text-lg">
+                      <dt className="text-ocean/80">{hoursLabel(h)}</dt>
+                      <dd className="font-bold text-ocean price-text">{money(privatePrice(h))}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8 flex flex-col">
+                <h3 className="text-2xl font-bold text-ocean mb-1">Open Party Cruises</h3>
+                <p className="text-ocean/70 mb-5">Shared with other guests · book by the seat</p>
+                <dl className="divide-y divide-ocean/10">
+                  {OPEN_CRUISES.map((c) => (
+                    <div key={c.name} className="flex justify-between gap-4 py-2.5 text-lg">
+                      <dt className="text-ocean/80">
+                        {c.name}
+                        <span className="block text-sm text-ocean/70">{c.detail}</span>
+                      </dt>
+                      <dd className="font-bold text-ocean price-text whitespace-nowrap">{money(c.pricePerPerson)} each</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-auto pt-8 text-center">
+                  <a
+                    {...bookingLinkProps}
+                    className="bg-coral hover:bg-coral/90 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105 inline-flex items-center gap-2 min-h-[44px]"
+                    data-gtm-id="check-availability"
+                  >
+                    Check Availability
+                  </a>
+                </div>
+              </div>
+            </div>
+            <p className="text-center text-ocean/70 text-sm mt-6">{TAX_NOTE}.</p>
           </div>
         </section>
 

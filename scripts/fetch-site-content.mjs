@@ -34,8 +34,9 @@ function validate(row) {
   if (!inRange(p.hourlyRate, 1, 100000)) return 'bad hourlyRate';
   if (!inRange(p.minHours, 1, 24)) return 'bad minHours';
   if (!inRange(p.includedGuests, 1, 200)) return 'bad includedGuests';
-  if (!inRange(p.maxGuests, p.includedGuests + 1, 200)) return 'bad maxGuests';
-  if (!inRange(p.extraGuestFee, 1, 100000)) return 'bad extraGuestFee';
+  if (!inRange(p.maxGuests, p.includedGuests, 200)) return 'bad maxGuests';
+  if (!inRange(p.extraGuestFee, 0, 100000)) return 'bad extraGuestFee';
+  if (p.maxGuests > p.includedGuests && p.extraGuestFee === 0) return 'extra guests without a fee';
   for (const key of PACKAGE_KEYS) {
     const pkg = row.packages?.[key];
     if (!pkg?.name?.trim() || !pkg?.tagline?.trim() || !inRange(pkg.minHours, 1, 24)) return `bad package ${key}`;
@@ -56,15 +57,18 @@ const money = (n) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Numb
 function updateLlms({ pricing: p, packages }) {
   if (!fs.existsSync(llmsPath)) return;
   const s = packages.sunset.minHours;
+  const flat = p.maxGuests === p.includedGuests;
   const lines = {
-    rate: `- Cruises are ${money(p.hourlyRate)} per hour with a ${p.minHours}-hour minimum, so a ${p.minHours}-hour cruise is ${money(p.hourlyRate * p.minHours)}.`,
-    incl: `- ${p.includedGuests} guests are included in the base rate.`,
-    max: `- The vessel holds a maximum of ${p.maxGuests} guests; guests ${p.includedGuests + 1} through ${p.maxGuests} are ${money(p.extraGuestFee)} each.`,
-    sunset: `- The ${s}-hour morning and sunset cruises are the exception to the ${p.minHours}-hour minimum: ${money(p.hourlyRate)} per hour with a ${s}-hour minimum, so a ${s}-hour cruise is ${money(p.hourlyRate * s)}.`,
+    rate: `- Private cruises are ${money(p.hourlyRate)} per hour with a ${p.minHours}-hour minimum, so a ${p.minHours}-hour cruise is ${money(p.hourlyRate * p.minHours)}.`,
+    incl: flat
+      ? `- One flat price covers the whole group, up to ${p.maxGuests} guests, with no extra-person charge.`
+      : `- ${p.includedGuests} guests are included in the base rate.`,
+    max: `- The vessel holds a maximum of ${p.maxGuests} guests${flat ? '' : `; guests ${p.includedGuests + 1} through ${p.maxGuests} are ${money(p.extraGuestFee)} each`}.`,
+    sunset: `- The ${s}-hour morning and sunset cruises are ${money(p.hourlyRate * s)} at the same hourly rate.`,
   };
   const text = fs.readFileSync(llmsPath, 'utf8')
-    .replace(/^- Cruises are \$.*$/m, lines.rate)
-    .replace(/^- \d+ guests are included in the base rate\.$/m, lines.incl)
+    .replace(/^- (?:Private cruises|Cruises) are \$.*$/m, lines.rate)
+    .replace(/^- (?:\d+ guests are included in the base rate|One flat price covers the whole group).*$/m, lines.incl)
     .replace(/^- The vessel holds a maximum of .*$/m, lines.max)
     .replace(/^- The \d+-hour morning and sunset cruises .*$/m, lines.sunset);
   fs.writeFileSync(llmsPath, text);

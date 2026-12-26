@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LegalPage from '../../components/LegalPage';
-import { PRICING, money, firstExtraGuest } from '../../lib/siteContent';
+import { PRICING, groupSize } from '../../lib/siteContent';
 
 export default function CancellationPolicy() {
   return (
@@ -17,9 +17,8 @@ export default function CancellationPolicy() {
 
       <h2>Bad Weather</h2>
       <p>
-        If weather conditions are unsafe, your cruise will be <strong>rescheduled</strong> &mdash; you will not
-        lose your booking because of the weather. We will contact you as early as we can to arrange a new date and
-        time that works for you.
+        If weather conditions are unsafe and we have to cancel, you will receive a <strong>full refund or
+        credit</strong>. We will contact you as early as we can, and can arrange a new date and time if you prefer.
       </p>
       <p>
         The captain has sole discretion to delay, shorten, redirect, or cancel a cruise where conditions, vessel
@@ -37,9 +36,9 @@ export default function CancellationPolicy() {
         Email: <a href="mailto:info@lauderdaleboatrent.com">info@lauderdaleboatrent.com</a>
       </p>
       <p>
-        The specific notice period, deposit, and refund terms that apply to your booking are the ones confirmed
-        with you at the time you book. If you are unsure what applies to your reservation, call or email us and we
-        will confirm it for you before your cruise date.
+        Cancel with at least <strong>24 hours&rsquo; notice</strong> and you will receive a full refund or credit.
+        You will also receive a full refund or credit if we have to cancel because of weather or other unforeseen
+        circumstances. <strong>No-shows are charged the full price.</strong> Please call us to cancel.
       </p>
 
       <h2>Late Arrivals</h2>
@@ -51,8 +50,7 @@ export default function CancellationPolicy() {
 
       <h2>Guest Numbers</h2>
       <p>
-        Your booking covers {PRICING.includedGuests} guests, with guests {firstExtraGuest()} through {PRICING.maxGuests} at {money(PRICING.extraGuestFee)} each up to the vessel&rsquo;s
-        maximum of {PRICING.maxGuests}. Let us know in advance if your numbers change so we can prepare the boat and confirm your
+        {groupSize()} The vessel&rsquo;s maximum is {PRICING.maxGuests} guests. Let us know in advance if your numbers change so we can prepare the boat and confirm your
         total. Full booking terms are in our <Link to="/terms-of-service/">Terms of Service</Link>.
       </p>
 

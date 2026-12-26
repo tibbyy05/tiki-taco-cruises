@@ -1,3 +1,4 @@
+import { bookingLinkProps } from '../lib/booking';
 import React, { useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
@@ -228,7 +229,7 @@ const Gallery: React.FC = () => {
           <div className="container">
             <h2>Ready to Create Your Own Memories?</h2>
             <p>Book your Fort Lauderdale pontoon experience today and be part of our next gallery update!</p>
-            <a href="/#booking" className="cta-button" data-gtm-id="book-now">
+            <a {...bookingLinkProps} className="cta-button" data-gtm-id="book-now">
               Book Now
             </a>
           </div>

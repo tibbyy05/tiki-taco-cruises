@@ -90,6 +90,7 @@ export default function PrivacyPolicy() {
         fulfil your booking:
       </p>
       <ul>
+        <li><strong>FareHarbor</strong> &mdash; online booking and payment.</li>
         <li><strong>SendGrid</strong> &mdash; delivers booking and enquiry emails to our team.</li>
         <li><strong>Supabase</strong> &mdash; database and media hosting for site content and booking records.</li>
         <li><strong>Netlify</strong> &mdash; website hosting and delivery.</li>

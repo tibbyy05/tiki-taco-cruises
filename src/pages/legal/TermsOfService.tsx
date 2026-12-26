@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LegalPage from '../../components/LegalPage';
-import { PRICING, money, numberWord, firstExtraGuest } from '../../lib/siteContent';
+import { PRICING, money, numberWord, groupSize } from '../../lib/siteContent';
 
 export default function TermsOfService() {
   return (
@@ -26,9 +26,10 @@ export default function TermsOfService() {
 
       <h2>Pricing and Guests</h2>
       <ul>
-        <li>Cruises start at <strong>{money(PRICING.hourlyRate)} per hour</strong>, with a <strong>{numberWord(PRICING.minHours)}-hour minimum</strong> booking.</li>
-        <li>The base rate covers <strong>{PRICING.includedGuests} guests</strong>.</li>
-        <li>Guests {firstExtraGuest()} through {PRICING.maxGuests} are <strong>{money(PRICING.extraGuestFee)} each</strong>.</li>
+        <li>Private cruises start at <strong>{money(PRICING.hourlyRate)} per hour</strong>, with a <strong>{numberWord(PRICING.minHours)}-hour minimum</strong> booking.</li>
+        <li>{groupSize()}</li>
+        <li>Open party cruises are shared with other guests and priced per person.</li>
+        <li>Taxes and fees are added at checkout and shown before you pay.</li>
         <li>The vessel&rsquo;s <strong>maximum capacity is {PRICING.maxGuests} guests</strong>, which cannot be exceeded under any circumstances.</li>
       </ul>
       <p>
@@ -38,8 +39,9 @@ export default function TermsOfService() {
 
       <h2>Booking and Payment</h2>
       <p>
-        Bookings are made by calling us or sending us a message, and are confirmed once we acknowledge them. We
-        will explain how to pay when we confirm your booking. This website does not collect or store payment card
+        You can book online through our booking provider, FareHarbor, or by calling us or sending us a message.
+        Online bookings are confirmed by FareHarbor, and payment is handled on its secure booking page. Phone and
+        message bookings are confirmed once we acknowledge them, and we will explain how to pay then. This website does not collect or store payment card
         details.
       </p>
 

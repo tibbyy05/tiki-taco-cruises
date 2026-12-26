@@ -1,6 +1,6 @@
 import CruisePage from '../../components/CruisePage';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, priceLines, hoursLabel } from '../../lib/siteContent';
+import { PRICING, extraGuestFeeValue, hasExtraGuestFee, PACKAGES, money, NumberWord, minimumPrice, priceLines, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -131,7 +131,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": `USD ${PRICING.extraGuestFee} per person`
+          "value": extraGuestFeeValue()
         },
         {
           "@type": "PropertyValue",
@@ -192,8 +192,8 @@ export default function NewRiverCruise() {
         minimumPrice: `${money(minimumPrice(PACKAGES['new-river'].minHours))}`,
         includedGuests: String(PRICING.includedGuests),
         maxCapacity: String(PRICING.maxGuests),
-        extraGuestFee: `${money(PRICING.extraGuestFee)} each`,
-        startTimes: ['10:00 AM', '2:00 PM'],
+        extraGuestFee: hasExtraGuestFee() ? `${money(PRICING.extraGuestFee)} each` : '',
+        startTimes: ['every hour from 8:00 AM, finishing by 10:00 PM'],
       }}
       highlights={[
         'Historic downtown Fort Lauderdale views',

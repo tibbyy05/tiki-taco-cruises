@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import SEO from '../components/SEO';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
-import { PRICING, PACKAGES, money, numberWord, minimumPrice, firstExtraGuest } from '../lib/siteContent';
+import { PRICING, OPEN_CRUISES, OPEN_CRUISE_SENTENCE, CHECKOUT_FEE_PERCENT, money, minimumPrice, privatePrice, guestPricing } from '../lib/siteContent';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -110,7 +110,7 @@ const faqSchema = {
           "name": "How long are the cruises?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We offer both 2-hour and 4-hour cruise options. Choose a quick morning or sunset cruise, or book a longer private experience."
+            "text": "Private cruises run from 2 to 8 hours. Choose a quick morning or sunset cruise, or book a longer private experience."
           }
         },
         {
@@ -119,7 +119,7 @@ const faqSchema = {
           "name": "What does a 4-hour cruise cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `Cruises are ${money(PRICING.hourlyRate)} per hour with a ${numberWord(PRICING.minHours)}-hour minimum, so a ${PRICING.minHours}-hour cruise is ${money(minimumPrice(PRICING.minHours))}. That covers ${PRICING.includedGuests} guests. The boat holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each.`
+            "text": `A private 4-hour cruise is ${money(privatePrice(4))}, based on ${money(PRICING.hourlyRate)} per hour. ${guestPricing()} Taxes and fees (${CHECKOUT_FEE_PERCENT}%) are added at checkout.`
           }
         },
         {
@@ -128,7 +128,7 @@ const faqSchema = {
           "name": "What does a 2-hour cruise cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": `The ${PACKAGES['sunset'].minHours}-hour morning and sunset cruises start at ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['sunset'].minHours}-hour minimum. All other private cruises have a ${PRICING.minHours}-hour minimum.`
+            "text": `A private 2-hour cruise, including our morning and sunset cruises, is ${money(privatePrice(2))} for up to ${PRICING.maxGuests} guests. Open party cruises are ${money(OPEN_CRUISES[0].pricePerPerson)} per person for 2 hours. Taxes and fees are added at checkout.`
           }
         },
         {
@@ -137,7 +137,7 @@ const faqSchema = {
           "name": "What are the start times?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "4-hour cruises start at 10:00 AM or 2:00 PM. 2-hour cruises run from 8:00\u201310:00 AM and 6:00\u20138:00 PM."
+            "text": "Cruises start every hour from 8:00 AM and finish by 10:00 PM, subject to availability. Check the booking calendar for open times on your date."
           }
         },
         {
@@ -164,7 +164,7 @@ const faqSchema = {
           "name": "Is this a private cruise?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, all cruises are private for your group."
+            "text": `Our private cruises are just for your group. ${OPEN_CRUISE_SENTENCE}`
           }
         },
         {
@@ -220,19 +220,19 @@ const faqSchema = {
 const faqs = [
   {
     question: 'How long are the cruises?',
-    answer: 'We offer both 2-hour and 4-hour cruise options. Choose a quick morning or sunset cruise, or book a longer private experience.',
+    answer: 'Private cruises run from 2 to 8 hours. Choose a quick morning or sunset cruise, or book a longer private experience.',
   },
   {
     question: 'What does a 4-hour cruise cost?',
-    answer: `Cruises are ${money(PRICING.hourlyRate)} per hour with a ${numberWord(PRICING.minHours)}-hour minimum, so a ${PRICING.minHours}-hour cruise is ${money(minimumPrice(PRICING.minHours))}. That covers ${PRICING.includedGuests} guests. The boat holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each.`,
+    answer: `A private 4-hour cruise is ${money(privatePrice(4))}, based on ${money(PRICING.hourlyRate)} per hour. ${guestPricing()} Taxes and fees (${CHECKOUT_FEE_PERCENT}%) are added at checkout.`,
   },
   {
     question: 'What does a 2-hour cruise cost?',
-    answer: `The ${PACKAGES['sunset'].minHours}-hour morning and sunset cruises start at ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['sunset'].minHours}-hour minimum. All other private cruises have a ${PRICING.minHours}-hour minimum.`,
+    answer: `A private 2-hour cruise, including our morning and sunset cruises, is ${money(privatePrice(2))} for up to ${PRICING.maxGuests} guests. Open party cruises are ${money(OPEN_CRUISES[0].pricePerPerson)} per person for 2 hours. Taxes and fees are added at checkout.`,
   },
   {
     question: 'What are the start times?',
-    answer: '4-hour cruises start at 10:00 AM or 2:00 PM. 2-hour cruises run from 8:00–10:00 AM and 6:00–8:00 PM.',
+    answer: 'Cruises start every hour from 8:00 AM and finish by 10:00 PM, subject to availability. Check the booking calendar for open times on your date.',
   },
   {
     question: 'What should we bring?',
@@ -244,7 +244,7 @@ const faqs = [
   },
   {
     question: 'Is this a private cruise?',
-    answer: 'Yes, all cruises are private for your group.',
+    answer: `Our private cruises are just for your group. ${OPEN_CRUISE_SENTENCE}`,
   },
   {
     question: 'Where do we depart from?',

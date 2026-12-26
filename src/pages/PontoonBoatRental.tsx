@@ -8,13 +8,13 @@ import Footer from '../components/Footer';
 import SquareBooking from '../components/SquareBooking';
 import { productAggregateRatingSchema } from '../lib/reviewSchema';
 import CompactReviews from '../components/CompactReviews';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, hoursLabel } from '../lib/siteContent';
+import { PRICING, extraGuestFeeValue, PACKAGES, money, NumberWord, minimumPrice, groupSize, guestPricing, priceLines, TAX_NOTE, hoursLabel } from '../lib/siteContent';
 
 const faqs = [
   {
     question: 'How much does it cost to rent a pontoon boat in Fort Lauderdale?',
     answer:
-      `Our private captained pontoon rental is ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['pontoon'].minHours}-hour minimum — a ${PACKAGES['pontoon'].minHours}-hour rental is ${money(minimumPrice(PACKAGES['pontoon'].minHours))}. That covers ${PRICING.includedGuests} guests; the boat holds up to ${PRICING.maxGuests}, and guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each. Fuel, cooler, ice, and your licensed captain are all included — no hidden fees.`,
+      `Our private captained pontoon rental is ${money(PRICING.hourlyRate)} per hour with a ${PACKAGES['pontoon'].minHours}-hour minimum — a ${PACKAGES['pontoon'].minHours}-hour rental is ${money(minimumPrice(PACKAGES['pontoon'].minHours))}. ${guestPricing()} Fuel, cooler, ice, and your licensed captain are all included. ${TAX_NOTE}.`,
   },
   {
     question: 'Do I need a boating license to rent the pontoon?',
@@ -24,7 +24,7 @@ const faqs = [
   {
     question: 'How many people fit on the pontoon boat?',
     answer:
-      `Your booking covers ${PRICING.includedGuests} guests, and the boat comfortably holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each. Every cruise is private — it’s always just your group on board.`,
+      `${groupSize()} Every pontoon rental is private — it’s just your group on board.`,
   },
   {
     question: 'Can we bring our own food and drinks?',
@@ -161,7 +161,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": `USD ${PRICING.extraGuestFee} per person`
+          "value": extraGuestFeeValue()
         },
         {
           "@type": "PropertyValue",
@@ -215,7 +215,7 @@ const amenities = [
   { icon: FaSnowflake, title: 'Cooler & Ice Provided', description: 'BYOB-friendly — bring your drinks and we keep them cold all cruise long.' },
   { icon: FaUmbrellaBeach, title: 'Bimini Top Shade', description: 'Stay cool and comfortable with shaded coverage during daytime rentals.' },
   { icon: FaSwimmer, title: 'Dual Swimming Ladders', description: 'Oversized ladders at bow and stern make sandbar swim stops easy for everyone.' },
-  { icon: FaGasPump, title: 'Fuel Included', description: 'No fuel surcharges or hidden fees — fuel is included in every rental.' },
+  { icon: FaGasPump, title: 'Fuel Included', description: 'No fuel surcharges — fuel is included in every rental.' },
   { icon: FaLifeRing, title: 'Life Jackets Included', description: 'Safety-first experience with life jackets available for all guests.' },
 ];
 
@@ -316,13 +316,14 @@ export default function PontoonBoatRental() {
           <div className="text-center mb-8">
             <div className="inline-block bg-coral/10 border-2 border-coral rounded-xl px-6 py-4">
               <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">{`Starting at ${money(PRICING.hourlyRate)}/hour (${PACKAGES['pontoon'].minHours} hour minimum)`}</div>
-              <div className="text-ocean/70 text-sm sm:text-base">{`Private captained rental · up to ${PRICING.includedGuests} passengers included · additional guests ${money(PRICING.extraGuestFee)}/person (max ${PRICING.maxGuests})`}</div>
+              <div className="text-ocean/70 text-sm sm:text-base">{`Private captained rental · ${priceLines().guests}`}</div>
+              <div className="text-ocean/60 text-sm mt-1">{TAX_NOTE}</div>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
             {[
               { icon: Anchor, title: 'Captain & Fuel Included', text: 'A USCG-licensed captain drives — no boating license or experience needed.' },
-              { icon: Users, title: 'Always Private', text: 'Never shared with strangers. Every rental is just your group on board.' },
+              { icon: Users, title: 'Private Rental', text: 'Not shared with strangers. Every rental is just your group on board.' },
               { icon: MapPin, title: 'Seabreeze Blvd Departure', text: '301 Seabreeze Blvd — minutes from the beach, Las Olas, and downtown.' },
             ].map((item, index) => (
               <div key={index} className="bg-sand/40 rounded-2xl p-6 text-center">

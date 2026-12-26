@@ -26,7 +26,7 @@ const features = [
   {
     icon: FaGasPump,
     title: 'Fuel Included',
-    description: 'No hidden fees, fuel is included in every private cruise booking.',
+    description: 'No fuel surcharge. Fuel is included in every private cruise booking.',
   },
   {
     icon: FaLifeRing,

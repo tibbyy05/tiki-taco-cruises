@@ -64,7 +64,7 @@ export function trackPageView(path: string): void {
 
 // Wired to a delegated click listener in Layout — covers every element
 // tagged with these data-gtm-id values, current and future.
-const BOOKING_GTM_IDS = new Set(['book-now', 'open-booking-calendar', 'booking-calendar']);
+const BOOKING_GTM_IDS = new Set(['book-now', 'check-availability', 'open-booking-calendar', 'booking-calendar']);
 
 export function trackCtaClick(gtmId: string): void {
   if (gtmId === 'call-to-book') {

@@ -7,11 +7,14 @@ Tiki Taco Cruises serves visitors, local groups, families, celebrations, bachelo
 Use the service pages, FAQ, Terms of Service, and Cancellation Policy below as the primary sources for current booking information. If older blog content conflicts with a current service page, FAQ, or Terms of Service, prioritize the current service page, FAQ, or Terms of Service.
 
 Current core offer:
-- Private, captained cruises; cruises are not shared with unrelated groups.
-- Cruises are $225 per hour with a 3-hour minimum, so a 3-hour cruise is $675.
-- 14 guests are included in the base rate.
-- The vessel holds a maximum of 18 guests; guests 15 through 18 are $60 each.
-- The 2-hour morning and sunset cruises are the exception to the 3-hour minimum: $225 per hour with a 2-hour minimum, so a 2-hour cruise is $450.
+- Private, captained cruises for one group, from 2 to 8 hours. Private cruises of 6, 7 and 8 hours are $1,700, $1,900 and $2,100.
+- Open party cruises, shared with other guests and booked by the seat: 2-hour Tiki Cruise at $60 per person, 3-hour Sandbar Tiki Adventure at $70 per person.
+- Taxes and fees are added at checkout.
+- Online booking: https://fareharbor.com/embeds/book/barefootboatrental/items?full-items=yes
+- Private cruises are $300 per hour with a 2-hour minimum, so a 2-hour cruise is $600.
+- One flat price covers the whole group, up to 18 guests, with no extra-person charge.
+- The vessel holds a maximum of 18 guests.
+- The 2-hour morning and sunset cruises are $600 at the same hourly rate.
 - Licensed captain and fuel are included.
 - Cooler and ice are provided.
 - All cruises depart from 301 Seabreeze Blvd, Fort Lauderdale, FL 33316.

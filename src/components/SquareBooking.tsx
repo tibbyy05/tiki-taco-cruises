@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
+import { bookingLinkProps } from '../lib/booking';
 
-// Online booking is off for now (Square was disconnected after the Dec 2026
-// sale). Every "Book Now" button scrolls here, and guests call or message.
-// When the FareHarbor account is ready, its booking link goes back in here.
+// Booking section: online booking through FareHarbor, or call / message.
+// (The name is left over from Square, which was dropped in Dec 2026.)
 const SquareBooking: React.FC = () => {
   const [isHighlighted, setIsHighlighted] = useState(false);
 
@@ -32,11 +32,15 @@ const SquareBooking: React.FC = () => {
         </div>
         <h2>Book Your Fort Lauderdale Tiki Cruise</h2>
         <p>Reserve your private tiki cruise today and experience Fort Lauderdale from the water, perfect for groups, celebrations, and unforgettable days on the Intracoastal.</p>
-        <a className="booking-open-btn" href="tel:+19543028790" suppressHydrationWarning data-gtm-id="call-to-book">
-          <span className="cr-number" suppressHydrationWarning>Call to Book — (954) 302-8790</span>
+        <a className="booking-open-btn" {...bookingLinkProps} data-gtm-id="book-now">
+          Check Availability
         </a>
         <p className="booking-note">
-          or{' '}
+          or call{' '}
+          <a className="booking-calendar-link" href="tel:+19543028790" suppressHydrationWarning data-gtm-id="call-to-book">
+            <span className="cr-number" suppressHydrationWarning>(954) 302-8790</span>
+          </a>
+          , or{' '}
           <a className="booking-calendar-link" href="/contact-us/" data-gtm-id="message-to-book">
             send us a message
           </a>{' '}

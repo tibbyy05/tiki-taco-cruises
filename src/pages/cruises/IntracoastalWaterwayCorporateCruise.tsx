@@ -1,6 +1,6 @@
 import CruisePage from '../../components/CruisePage';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, priceLines, hoursLabel } from '../../lib/siteContent';
+import { PRICING, extraGuestFeeValue, hasExtraGuestFee, PACKAGES, money, NumberWord, minimumPrice, groupSize, priceLines, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -131,7 +131,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": `USD ${PRICING.extraGuestFee} per person`
+          "value": extraGuestFeeValue()
         },
         {
           "@type": "PropertyValue",
@@ -196,8 +196,8 @@ export default function IntracoastalWaterwayCorporateCruise() {
         minimumPrice: `${money(minimumPrice(PACKAGES['corporate'].minHours))}`,
         includedGuests: String(PRICING.includedGuests),
         maxCapacity: String(PRICING.maxGuests),
-        extraGuestFee: `${money(PRICING.extraGuestFee)} each`,
-        startTimes: ['10:00 AM', '2:00 PM'],
+        extraGuestFee: hasExtraGuestFee() ? `${money(PRICING.extraGuestFee)} each` : '',
+        startTimes: ['every hour from 8:00 AM, finishing by 10:00 PM'],
       }}
       highlights={[
         'Private, customizable experience',
@@ -269,7 +269,7 @@ export default function IntracoastalWaterwayCorporateCruise() {
         },
         {
           question: 'Is this suitable for larger corporate groups?',
-          answer: `Your booking covers ${PRICING.includedGuests} guests, and the boat comfortably holds up to ${PRICING.maxGuests} — guests ${firstExtraGuest()} through ${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each. For larger groups, contact us about booking multiple boats for a fleet experience.`,
+          answer: `${groupSize()} For larger groups, contact us about booking multiple boats for a fleet experience.`,
         },
         {
           question: 'Where does this cruise depart from?',

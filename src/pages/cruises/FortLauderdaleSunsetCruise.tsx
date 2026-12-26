@@ -7,7 +7,7 @@ import Footer from '../../components/Footer';
 import SquareBooking from '../../components/SquareBooking';
 import { productAggregateRatingSchema } from '../../lib/reviewSchema';
 import CompactReviews from '../../components/CompactReviews';
-import { PRICING, PACKAGES, money, NumberWord, minimumPrice, firstExtraGuest, hoursLabel } from '../../lib/siteContent';
+import { PRICING, extraGuestFeeValue, PACKAGES, money, NumberWord, minimumPrice, priceLines, TAX_NOTE, hoursLabel } from '../../lib/siteContent';
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -138,7 +138,7 @@ const jsonLd = {
         {
           "@type": "PropertyValue",
           "name": "Additional guest fee",
-          "value": `USD ${PRICING.extraGuestFee} per person`
+          "value": extraGuestFeeValue()
         },
         {
           "@type": "PropertyValue",
@@ -274,7 +274,10 @@ export default function FortLauderdaleSunsetCruise() {
               <div className="text-2xl sm:text-3xl font-bold text-coral mb-2 price-text">{`${money(PRICING.hourlyRate)} per hour · ${hoursLabel(PACKAGES['sunset'].minHours)} from ${money(minimumPrice(PACKAGES['sunset'].minHours))}`}</div>
               <div className="text-ocean font-semibold text-base sm:text-lg mb-1">{`Up to ${PRICING.maxGuests} Guests`}</div>
               <div className="text-ocean/70 text-sm sm:text-base">
-                {`${PACKAGES['sunset'].minHours}-hour private cruise · ${PRICING.includedGuests} guests included · guests ${firstExtraGuest()}–${PRICING.maxGuests} are ${money(PRICING.extraGuestFee)} each`}
+                {`${PACKAGES['sunset'].minHours}-hour private cruise · ${priceLines().guests}`}
+              </div>
+              <div className="text-ocean/60 text-sm mt-1">
+                {TAX_NOTE}
               </div>
             </div>
           </div>

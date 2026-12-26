@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { bookingLinkProps } from '../lib/booking';
 import { Menu, X, ChevronDown, Phone } from 'lucide-react';
 import { PACKAGES } from '../lib/siteContent';
 
@@ -96,23 +97,6 @@ export default function Navigation() {
     }
   };
 
-  const handleBookingClick = () => {
-    setIsMobileMenuOpen(false);
-    if (isHomePage) {
-      const bookingSection = document.getElementById('booking');
-      bookingSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.dispatchEvent(new CustomEvent('open-booking-modal'));
-      const modalOpener = (window as { openBookingModal?: () => void }).openBookingModal;
-      modalOpener?.();
-      if (!bookingSection && window.location.hash !== '#booking') {
-        window.location.hash = 'booking';
-      }
-      return;
-    }
-    sessionStorage.setItem('open-booking-modal', 'true');
-    window.location.href = '/#booking';
-  };
-
   const isSolid = !isHomePage || isScrolled || isMobileMenuOpen;
   const navBackground = isSolid ? 'bg-white/95 shadow-md' : 'bg-transparent';
   const navPadding = !isHomePage || isScrolled ? 'py-[0.45rem]' : 'py-[0.6rem]';
@@ -198,14 +182,15 @@ export default function Navigation() {
             >
               <span className="cr-number" suppressHydrationWarning>(954) 302-8790</span>
             </a>
-            <button
-              onClick={handleBookingClick}
+            <a
+              {...bookingLinkProps}
+              onClick={() => setIsMobileMenuOpen(false)}
               className="bg-coral hover:bg-coral/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:scale-105 min-h-[44px] flex items-center magnetic-btn"
               data-magnetic
               data-gtm-id="book-now"
             >
               Book Now
-            </button>
+            </a>
           </div>
 
           <div className="lg:hidden flex items-center gap-2.5">
@@ -282,13 +267,14 @@ export default function Navigation() {
                 </Link>
               );
             })}
-            <button
-              onClick={handleBookingClick}
+            <a
+              {...bookingLinkProps}
+              onClick={() => setIsMobileMenuOpen(false)}
               className="block mx-6 mt-2 mb-4 text-center bg-coral hover:bg-coral/90 text-white px-6 py-3 rounded-full font-semibold min-h-[44px] flex items-center justify-center"
               data-gtm-id="book-now"
             >
               Book Now
-            </button>
+            </a>
           </div>
         </div>
       )}
